@@ -207,7 +207,7 @@ window.TRANSLATIONS = {
     "contact.subtitle": "歡迎董事會、國際獵才顧問與產業夥伴就 C-Suite 高階技術職能（CIO / CISO / VP of Tech）或前線 AI 戰略對接展開諮詢。",
     "contact.card_direct": "直達聯繫方式",
     "contact.email_lbl": "電子郵件 (Email)",
-    "contact.phone_lbl": "行動電話 (Mobile)",
+    "contact.phone_lbl": "Howard Liao, Ph.D.｜作品集 Portfolio (Mobile)",
     "contact.loc_lbl": "核心據點 (Location)",
     "contact.loc_val": "台灣 台北 / 高雄 ｜ 支援全球派駐",
     "contact.form_title": "發送戰略合作洽詢訊息",
