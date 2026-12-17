@@ -134,7 +134,7 @@ window.TRANSLATIONS = {
     "ch4.subtitle": "扎實的資訊管理科學研究根基，是頂層資安與架構思維的起點。",
     "ch4.phd_title": "🎓 Ph.D. 資訊科技管理｜朝陽科技大學 (2009–2013)；M.S. 資訊科學｜國立中興大學 (2004–2006)",
     "ch4.phd_desc": "<strong>主修領域：</strong> 雲端資安、AI 治理、軟體工程、資訊科技治理。<br><strong>博士論文：</strong> 《整合系統的商業自助式入口網站植基於調適性服務導向架構資訊科技治理之研究》（實作 ITIL V3 服務營運規範與 SOA 架構）。",
-    "ch4.master_title": "🎓 資訊科技管理 碩士 (Master)",
+    "ch4.master_title": "🎓 資訊科學 碩士 (M.S.) (Master)",
     "ch4.master_desc": "<strong>主修領域：</strong> Data Mining 資料探勘、資料治理、決策支援系統、軟體工程、現代密碼學。<br><strong>歷史專案：</strong> 曾擔任衛生署台中醫院「醫療雲端-居家照護計劃」協同主持人。",
     "ch4.paper_h3": "📝 代表性國際學術期刊與發表 <span class=\"en-sub\">Selected Publications</span>",
     "ch4.paper2_sci_badge": "2014.06 (SCI 高階期刊)",
@@ -264,11 +264,11 @@ window.TRANSLATIONS = {
     "nav.en_sub_matrix": "Recruiter",
     "nav.en_sub_contact": "Connect",
     "nav.btn_contact": "Contact",
-    "hero.tag": "<span></span> 20+ Yrs Global IT, Forward-Deployed AI (FDAE) & CISO Governance",
+    "hero.tag": "<span></span> 27 Yrs Global IT, Forward-Deployed AI (FDAE) & CISO Governance",
     "hero.title": "The Essence of Digital Transformation is <span class=\"gradient-text\">Capital Allocation</span>;<br>The Core of Forward-Deployed AI is <span class=\"gradient-text\">Safeguarding Enterprise Value</span>.",
     "hero.desc": "I am <b>Dr. Howard Liao, Ph.D.</b> — a Forward-Deployed AI Architect & Enterprise Capital Allocator with 27 Years of multidisciplinary leadership across manufacturing, gaming, and global software engineering. Unlike theoretical executives, I embody a hands-on <b>Player-Coach</b> ethos: commanding boardroom strategic discourse (OGSM / EBITDA / TCO) while directly embedding into frontline business ops to translate mission-critical challenges into production-grade <b>Agentic AI autonomous systems, multi-cloud containerization (GKE/EKS), and data governance hubs</b>. Strictly aligned with ISO 42001 and NIST AI RMF to enforce rigorous risk guardrails, transforming technology capital into measurable EBITDA and free cash flow gains.",
     "hero.btn_strategy": "C-Level Strategy & AI Manifesto",
-    "hero.btn_experience": "20+ Yrs Career Leadership",
+    "hero.btn_experience": "27 Yrs Career Leadership",
     "hero.stat1_lbl": "Multidisciplinary & Global IT Leadership",
     "hero.stat2_lbl": "Multi-Cloud TCO Optimization",
     "hero.stat3_lbl": "Agentic AI Process Efficiency",
@@ -306,7 +306,7 @@ window.TRANSLATIONS = {
     "ch1.p2_dim4_h": "Executive Leadership Training",
     "ch1.p2_dim4_p": "Enterprise Change Leadership, Cloud Security & FinOps Optimization, Zero Trust & DevSecOps Shift-Left, NIST AI RMF Adoption, SAP/Oracle ERP Modernization",
     "ch2.tag": "Chapter 2",
-    "ch2.title": "20+ Yrs Career Leadership & Reflections",
+    "ch2.title": "27 Yrs Career Leadership & Reflections",
     "ch2.subtitle": "Demonstrated leadership across multinational software leaders, smart manufacturing, and listed gaming groups, aligned with executive headhunter criteria.",
     "ch2.j1_duration": "2025.05 – Present",
     "ch2.j1_company": "SX Network & Shengji Tech (Listed Affiliate Group)",
@@ -544,7 +544,7 @@ window.TRANSLATIONS = {
     "ch1.p2_dim2_h": "プロジェクトマネジメント、アジャイル＆戦略",
     "ch1.p2_dim2_p": "ISO/IEC 27001・ISO/IEC 42001 Lead Auditor、PMP（国際プロジェクトマネジメントプロフェッショナル）、CSM (Certified ScrumMaster)、アジャイルコーチ、ESGサステナビリティマネージャー、WBSAマーケティングプランナー",
     "ch1.p2_dim3_h": "基幹システム＆アーキテクチャ",
-    "ch1.p2_dim3_p": "Oracle EBS サプライチェーン/製造モジュール認定、BEA Administrator、IBM Rational（深化中：GCP Professional Cloud Architect）",
+    "ch1.p2_dim3_p": "Oracle EBS サプライチェーン/製造モジュール認定、BEA Administrator、IBM Rational ",
     "ch1.p2_dim4_h": "エグゼクティブマネジメント研修",
     "ch1.p2_dim4_p": "企業変革リーダーシップ、クラウドセキュリティ＆FinOps財務運用最適化、Zero Trust＆DevSecOpsシフトレフト実践、NIST AI RMF企業導入、SAP/Oracle ERP現代化セキュリティ戦略",
     "ch2.tag": "第2章",
@@ -778,11 +778,11 @@ window.setLanguage = function(lang) {
     
     // Special handling for title tag
     if (lang === 'en') {
-        document.title = "Howard Liao, Ph.D. | VP of Tech / CIO / CISO / Forward-Deployed AI Architect";
+        document.title = "Howard Liao, Ph.D. | Head of AI Platform / Group CISO | VP of Tech / CIO / Forward-Deployed AI Architect";
     } else if (lang === 'ja') {
         document.title = "廖倫豪 博士 (Howard Liao, Ph.D.) | 技術副社長 兼 CIO / CISO / AI統括";
     } else {
-        document.title = "廖倫豪 博士 (Howard Liao, Ph.D.) | 技術副總 暨 資訊長 (CIO) / 資安長 (CISO) / 前線 AI 架構師 戰略資歷檔案";
+        document.title = "廖倫豪 博士 (Howard Liao, Ph.D.) | AI 平台與資訊安全領導 (Head of AI Platform / Group CISO)｜技術副總 / 資訊長 (CIO) / 前線 AI 架構師 戰略資歷檔案";
     }
     
     console.log('[i18n] Language switched to:', lang);
