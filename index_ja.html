@@ -1,75 +1,19 @@
 <!DOCTYPE html>
-<html lang="ja">>
+<html lang="ja">
 <head>
-  <!-- Immediate Anti-Flicker Security Verification Gate -->
-  <script>
-    (function() {
-      try {
-        var token = sessionStorage.getItem('hl_auth_token') || localStorage.getItem('hl_auth_token');
-        if (token !== '11111111') {
-          document.documentElement.classList.add('auth-locked');
-        }
-      } catch(e) {
-        document.documentElement.classList.add('auth-locked');
-      }
-    })();
-  </script>
-
-  <!-- Anti-Scraping & Privacy Protection -->
-  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
-  <meta name="googlebot" content="noindex, nofollow, noarchive">
-
+ 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>廖倫豪 博士 (Howard Liao, Ph.D.) | 技術統括執行役員 (VP of Tech) 兼 CIO / CISO / フォワードデプロイドAIアーキテクト</title>
-    <meta name="description" content="廖倫豪（リョウ・リンホウ / Howard Liao）博士のエグゼクティブキャリアポートフォリオ。製造業、ゲーム、外資系ソフトウェアにおける20年以上の実績。フォワードデプロイドAIアーキテクト（FDAE）、マルチクラウドFinOps（TCO 30%削減）、ゼロトラストセキュリティ、自律型Agentic AI運用を統括。">
+    <title>廖倫豪 博士 (Howard Liao, Ph.D.) | AIプラットフォームと情報セキュリティのリーダー (Head of AI Platform / Group CISO)｜技術統括執行役員 (VP of Tech) 兼 CIO / フォワードデプロイドAIアーキテクト</title>
+    <meta name="description" content="廖倫豪（リョウ・リンホウ / Howard Liao）博士のエグゼクティブキャリアポートフォリオ。製造業、ゲーム、外資系ソフトウェアにおける27年の実績。フォワードデプロイドAIアーキテクト（FDAE）、マルチクラウドFinOps（TCO 30%削減）、ゼロトラストセキュリティ、自律型Agentic AI運用を統括。">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Security Gate Authentication Overlay -->
-    <div id="security-gate-overlay" class="security-gate-overlay">
-        <div class="security-gate-card">
-            <div class="security-gate-badge">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                <span>RESTRICTED ACCESS ‧ アクセス制限</span>
-            </div>
-            <div class="security-gate-icon">
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                    <rect x="9" y="9" width="6" height="5" rx="1"></rect>
-                    <path d="M10 9V7.5a2 2 0 1 1 4 0V9"></path>
-                </svg>
-            </div>
-            <h2 class="security-gate-title">HOWARD LIAO <span>Ph.D.</span></h2>
-            <div class="security-gate-sub">廖倫豪 博士 ｜ エグゼクティブ ＆ CISO 戦略ポートフォリオ</div>
-            <p class="security-gate-desc">
-                本サイトには機密性の高い技術経営戦略、企業アーキテクチャ、実績データが含まれています。閲覧にはアクセスパスワードを入力してください。
-            </p>
-            <form id="security-gate-form" class="security-gate-form" onsubmit="handleSecurityAuth(event)">
-                <div class="security-input-wrapper">
-                    <input type="password" id="security-pass-input" class="security-pass-input" placeholder="パスワードを入力してください..." autocomplete="current-password" autofocus required>
-                    <button type="button" class="security-toggle-eye" onclick="togglePassVisibility()" aria-label="パスワード表示切替">
-                        <svg id="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                    </button>
-                </div>
-                <div id="security-error-msg" class="security-error-msg" data-error="パスワードが正しくありません。再入力してください。"></div>
-                <button type="submit" class="security-submit-btn">
-                    <span>認証して入場 ➔</span>
-                </button>
-            </form>
-            <div class="security-gate-footer">
-                <span>Authorized Access Only ‧ お問い合わせ: liao.howard@gmail.com</span>
-            </div>
-        </div>
-    </div>
-
-
-    <!-- Sticky Navigation -->
-    <nav class="navbar" id="navbar">
+     <nav class="navbar" id="navbar">
         <div class="container">
             <div class="logo">
                 <div class="logo-main">HOWARD LIAO <span>Ph.D.</span>廖倫豪 <span>博士</span></div>
-                <div class="logo-sub">VP of Tech / CIO / CISO / Forward-Deployed AI Architect</div>
+                <div class="logo-sub">Head of AI Platform / Group CISO | VP of Tech / CIO / Forward-Deployed AI Architect</div>
             </div>
             <ul class="nav-links" id="nav-links">
                 <li class="nav-link"><a href="#hero">ホーム</a></li>
@@ -103,8 +47,7 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 経歴書 <span class="en-nav">CV</span>
             </a>
-            <button type="button" onclick="lockSecurityGate(event)" class="btn-lock-nav" title="鎖定頁面 (Lock Site)">🔒 鎖定</button>
-            <a href="#contact" class="btn-contact-nav">お問い合わせ</a>
+             <a href="#contact" class="btn-contact-nav">お問い合わせ</a>
             <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle Menu">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
@@ -117,21 +60,21 @@
         <div class="container">
             <div class="hero-content reveal">
                 <div class="hero-tag">
-                    <span></span> 20年以上のグローバルIT、フォワードデプロイドAI (FDAE) ＆ セキュリティ統括
+                    <span></span> 27年のグローバルIT、フォワードデプロイドAI (FDAE) ＆ セキュリティ統括
                 </div>
                 <h1 class="hero-title">
                     DX（デジタルトランスフォーメーション）の本質は<span class="gradient-text">資本配分の決断</span>であり、<br>
                     フォワードデプロイドAIの中核は<span class="gradient-text">企業価値成長の護衛</span>にある。
                 </h1>
                 <p class="hero-desc">
-                    私は<b>廖倫豪（リョウ・リンホウ / Howard Liao）博士</b>です。製造業、ゲーム、外資系ソフトウェアにまたがる20年以上の実務と情報技術管理学博士の知見を兼ね備えた「フォワードデプロイドAIアーキテクト 兼 DX資本配分ストラテジスト（Forward-Deployed AI & Enterprise Capital Allocator）」として活動しています。机上の空論にとどまらず、現場を牽引する<b>プレイングコーチ（Player-Coach）</b>として、取締役会経営指標（OGSM / EBITDA / TCO）にアライメントしながら、自ら事業の最前線に深く入り込みます。複雑な事業課題を本番環境稼働水準（Production-grade）の<b>自律型Agentic AI、マルチクラウドコンテナ化（GKE/EKS）、データガバナンスハブ</b>へと具現化。ISO 42001およびNIST AI RMFに準拠した安全境界線を設定し、IT投資を企業の売上総利益とフリーキャッシュフローを恒久的に押し上げる戦略資産へと昇華させます。
+                    私は<b>廖倫豪（リョウ・リンホウ / Howard Liao）博士</b>です。製造業、ゲーム、外資系ソフトウェアにまたがる27年の実務と情報技術管理学博士の知見を兼ね備えた「フォワードデプロイドAIアーキテクト 兼 DX資本配分ストラテジスト（Forward-Deployed AI & Enterprise Capital Allocator）」として活動しています。机上の空論にとどまらず、現場を牽引する<b>プレイングコーチ（Player-Coach）</b>として、取締役会経営指標（OGSM / EBITDA / TCO）にアライメントしながら、自ら事業の最前線に深く入り込みます。複雑な事業課題を本番環境稼働水準（Production-grade）の<b>自律型Agentic AI、マルチクラウドコンテナ化（GKE/EKS）、データガバナンスハブ</b>へと具現化。ISO 42001およびNIST AI RMFに準拠した安全境界線を設定し、IT投資を企業の売上総利益とフリーキャッシュフローを恒久的に押し上げる戦略資産へと昇華させます。
                 </p>
                 <div class="hero-actions">
                     <a href="#strategic-playbook" class="btn-primary">
                         経営陣戦略 ＆ AIガバナンス宣言
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                     </a>
-                    <a href="#work-experience" class="btn-secondary">20年以上の実務経歴</a>
+                    <a href="#work-experience" class="btn-secondary">27年の実務経歴</a>
                     <a href="Howard_Liao_PhD_Executive_Resume.docx" download class="btn-download-resume" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: rgba(222, 88, 20, 0.15); border: 1px solid rgba(222, 88, 20, 0.4); border-radius: 30px; color: #ff8a4c; font-weight: 600; font-size: 0.92rem; text-decoration: none; transition: var(--transition-smooth);">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                         経歴書ダウンロード (Word)
@@ -211,14 +154,14 @@
                 <div class="profile-intro-layout">
                     <div class="intro-left">
                         <h3 class="intro-title"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg> 戦略的リーダーシップ <span class="en-sub">C-Suite Alignment</span></h3>
-                        <p class="intro-subtitle">20年以上の技術統括と研究開発マネジメント。博士水準のアルゴリズム的厳密性、前線デプロイ実務、経営陣の資本配分視野の完全融合。</p>
+                        <p class="intro-subtitle">27年の技術統括と研究開発マネジメント。博士水準のアルゴリズム的厳密性、前線デプロイ実務、経営陣の資本配分視野の完全融合。</p>
                         <div class="vision-quote" style="margin-top: 24px;">
                             <blockquote>「2026年、生成AIと自律型エージェント（Autonomous Agents）は企業の深層部へと浸透しました。真の技術統括リーダーは、取締役会で戦略を牽引するだけでなく、自ら前線に深く入り込み（Forward-Deployed）、プレイングコーチとして数週間で業務ボトルネックを本番コードへと転換しなければなりません。同時にISO 42001やNIST AI RMFに準拠した安全境界線を厳格に設定し、『何をしてはならないか』を熟知した上で、あらゆる計算資源予算の投資対効果（ROI）に責任を負う必要があります。」</blockquote>
                         </div>
                     </div>
                     <div class="intro-right">
-                        <p style="margin-bottom: 16px;">20年以上の技術統括および研究開発マネジメントにおいて、私の一貫した使命は「テクノロジーによるビジネスの推進、そしてガバナンスによる持続可能性の担保」です。象牙の塔にこもる従来型の管理職とは一線を画し、私は<strong>フォワードデプロイド（前線配備）</strong>モデルを堅持します。多国籍の事業現場に飛び込み、課題を迅速に分解し、非技術系のステークホルダーと協調しながら、クラウドネイティブマイクロサービスや自律型エージェント（Agentic AI）のアーキテクチャを自ら設計・構築します。</p>
-                        <p style="margin-bottom: 16px;">米系外資、製造業、上場ゲームエンターテインメントグループにわたり、米・中・台・欧の100名規模のエンジニア組織を牽引。OGSM戦略によって取締役会の経営目標と整合させてきました。ハイブリッドクラウドの疎結合化、SAP Clean Core戦略、FinOps計算資源ガバナンス（TCO 30%削減）、マルチクラウドコンテナ化（GKE/EKS）を推進。フィジカルAIやデジタルツインを見据え、OT/IT統合とエッジコンピューティングを指揮し、ゼロトラストを徹底して基幹システムの<strong>99.9%以上</strong>の高可用性を維持しています。</p>
+                        <p style="margin-bottom: 16px;">27年の技術統括および研究開発マネジメントにおいて、私の一貫した使命は「テクノロジーによるビジネスの推進、そしてガバナンスによる持続可能性の担保」です。象牙の塔にこもる従来型の管理職とは一線を画し、私は<strong>フォワードデプロイド（前線配備）</strong>モデルを堅持します。多国籍の事業現場に飛び込み、課題を迅速に分解し、非技術系のステークホルダーと協調しながら、クラウドネイティブマイクロサービスや自律型エージェント（Agentic AI）のアーキテクチャを自ら設計・構築します。</p>
+                        <p style="margin-bottom: 16px;">米系外資、製造業、上場ゲームエンターテインメントグループにわたり、米・中・台・欧の35–40名規模のエンジニア組織を牽引。OGSM戦略によって取締役会の経営目標と整合させてきました。ハイブリッドクラウドの疎結合化、SAP Clean Core戦略、FinOps計算資源ガバナンス（TCO 30%削減）、マルチクラウドコンテナ化（GKE/EKS）を推進。フィジカルAIやデジタルツインを見据え、OT/IT統合とエッジコンピューティングを指揮し、ゼロトラストを徹底して基幹システムの<strong>99.99%以上</strong>の高可用性を維持しています。</p>
                         <p>情報技術管理学の博士号（Ph.D.）を有するπ型技術リーダーとして、暗号技術および情報セキュリティ分野における学術的知見（<strong>SCI査読付国際学術誌</strong>『Multimedia Tools and Applications』掲載論文等）を、企業の先進的なサイバー防御とAIガバナンスの基盤へと直結させています。CIO Taiwan Value AcademyやMongoDB.localなどの国際フォーラムで基調講演を務め、業界でのオピニオンリーダーシップを確立すると同時に、本番水準の堅牢な防御システムを構築しています。</p>
                     </div>
                 </div>
@@ -250,21 +193,21 @@
                                 <div class="pillar-num">1</div>
                                 <div>
                                     <h4>セキュリティ ＆ AIガバナンス (GRC)</h4>
-                                    <p>ISO 27001 導入・監査実務、ISO 42001 (AIMS) 人工知能マネジメントシステム導入実務（現在研鑽中：CISSP / CISM）</p>
+                                    <p>ISO 27001 導入・監査実務、ISO 42001 (AIMS) 人工知能マネジメントシステム導入実務 </p>
                                 </div>
                             </div>
                             <div class="pillar-item">
                                 <div class="pillar-num">2</div>
                                 <div>
                                     <h4>プロジェクト・アジャイル・戦略立案</h4>
-                                    <p>PMP 国際プロジェクトマネジメントプロフェッショナル、ScrumMaster CEO、Agile Coach、ESG サステナビリティマネージャー、WBSA マーケティングプランナー</p>
+                                    <p>ISO/IEC 27001・ISO/IEC 42001 Lead Auditor、PMP 国際プロジェクトマネジメントプロフェッショナル、CSM (Certified ScrumMaster)、Agile Coach、ESG サステナビリティマネージャー、WBSA マーケティングプランナー</p>
                                 </div>
                             </div>
                             <div class="pillar-item">
                                 <div class="pillar-num">3</div>
                                 <div>
                                     <h4>基幹システム ＆ アーキテクチャ専門性</h4>
-                                    <p>Oracle EBS サプライチェーン・製造モジュール認定、BEA Administrator、IBM Rational（現在研鑽中：GCP Professional Cloud Architect）</p>
+                                    <p>Oracle EBS サプライチェーン・製造モジュール認定、BEA Administrator、IBM Rational </p>
                                 </div>
                             </div>
                             <div class="pillar-item">
@@ -286,7 +229,7 @@
         <div class="container">
             <div class="section-header reveal">
                 <span class="section-tag">第2章 ｜ Chapter 2</span>
-                <h2 class="section-title">20年以上の実務経歴と経営統括の洞察</h2>
+                <h2 class="section-title">27年の実務経歴と経営統括の洞察</h2>
                 <p class="section-subtitle">外資系ソフトウェア大手、スマート製造、上場エンターテインメント企業にわたる確かな実績とリーダーシップの軌跡。</p>
             </div>
             
@@ -318,7 +261,7 @@
 
                         <div class="job-block-title" style="margin-top: 15px; font-weight: 700; color: var(--secondary);">📈 定量的成果と事業価値 (Results)</div>
                         <ul>
-                            <li><strong>稼働率向上</strong>：システム稼働率が20%改善し、<strong>99.9% uptime</strong>の最高水準を達成。</li>
+                            <li><strong>稼働率向上</strong>：システム稼働率が20%改善し、<strong>99.99% uptime</strong>の最高水準を達成。</li>
                             <li><strong>セキュリティ事故激減</strong>：グローバル運用環境におけるセキュリティインシデントと不正アクセスが<strong>30%減少</strong>。</li>
                             <li><strong>デリバリー短縮</strong>：国境を越えたプロジェクトのリリースサイクルを大幅に短縮し、グループの営業利益率を直接改善。</li>
                         </ul>
@@ -440,7 +383,7 @@
 
                         <div class="job-block-title" style="margin-top: 15px; font-weight: 700; color: var(--secondary);">📈 定量的成果と事業価値 (Results)</div>
                         <ul>
-                            <li><strong>開発効率向上</strong>：複数拠点間の開発連携効率が<strong>40%向上</strong>、基幹システムの<strong>99.9%稼働</strong>を維持。</li>
+                            <li><strong>開発効率向上</strong>：複数拠点間の開発連携効率が<strong>40%向上</strong>、基幹システムの<strong>99.99%稼働</strong>を維持。</li>
                             <li><strong>障害復旧半減</strong>：重大障害発生時の平均修復時間（MTTR）を<strong>50%短縮</strong>。</li>
                             <li><strong>IPO上場達成</strong>：外部監査法人および幹事証券によるIT内部統制事前監査を「指摘ゼロ」でクリアし、上場実現に貢献。</li>
                         </ul>
@@ -515,7 +458,7 @@
                         <div class="job-block-title" style="margin-top: 15px; font-weight: 700; color: var(--secondary);">📈 定量的成果と事業価値 (Results)</div>
                         <ul>
                             <li><strong>開発リードタイム短縮</strong>：内部開発および検証サイクルの速度が<strong>35%向上</strong>、コード競合を大幅低減。</li>
-                            <li><strong>インフラ高稼働</strong>：大手顧客のシステム刷新を支援しつつ、アジア地域の開発インフラ稼働率<strong>99.9%</strong>を達成。</li>
+                            <li><strong>インフラ高稼働</strong>：大手顧客のシステム刷新を支援しつつ、アジア地域の開発インフラ稼働率<strong>99.99%</strong>を達成。</li>
                         </ul>
 
                         <div class="job-reflection">
@@ -686,7 +629,7 @@
             <div class="section-header reveal">
                 <span class="section-tag">第3章 ｜ Chapter 3</span>
                 <h2 class="section-title">専門コア能力とエンタープライズ・アーキテクチャ <span class="en-sub">Core Expertise</span></h2>
-                <p class="section-subtitle">20年以上のグローバル運用実績に裏打ちされた6大技術・ガバナンス領域。アーキテクチャの細部と経営意思決定を高次元で統合。</p>
+                <p class="section-subtitle">27年のグローバル運用実績に裏打ちされた6大技術・ガバナンス領域。アーキテクチャの細部と経営意思決定を高次元で統合。</p>
             </div>
             
             <div class="skills-grid reveal">
@@ -718,7 +661,7 @@
                 <div class="skill-card">
                     <div class="skill-icon">📊</div>
                     <h4>SRE ＆ 高可用性レジリエンス</h4>
-                    <p>Prometheus、Graylog、Grafanaを用いた監視体系を構築し、厳格なSLI/SLOを定義。高負荷プラットフォームにおいて<b>99.9%〜99.99%の高可用性</b>と<i>Zero Outage（完全無停止）</i>を堅持。</p>
+                    <p>Prometheus、Graylog、Grafanaを用いた監視体系を構築し、厳格なSLI/SLOを定義。高負荷プラットフォームにおいて<b>99.99%〜99.99%の高可用性</b>と<i>Zero Outage（完全無停止）</i>を堅持。</p>
                 </div>
                 <!-- Skill 6 -->
                 <div class="skill-card">
@@ -743,7 +686,7 @@
                 <div class="edu-card-grid reveal">
                     <div class="glass-card" style="padding: 24px;">
                         <h3 style="font-size: 1.15rem; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                            <span>🎓 情報技術管理学 博士 (Ph.D.) ｜ 朝陽科技大学 (2014年10月修了)</span>
+                            <span>🎓 Ph.D. 情報技術マネジメント｜朝陽科技大學 (2009–2013)；M.S. 情報科学｜國立中興大學 (2004–2006)</span>
                         </h3>
                         <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">
                             <strong>専攻分野：</strong> クラウドセキュリティ、AIガバナンス、ソフトウェア工学、ITガバナンス。<br>
@@ -986,7 +929,7 @@
                         </tr>
                         <tr>
                             <td><strong>戦略立案 ＆ 資本アライメント</strong></td>
-                            <td>20年以上の経験に基づき、OGSMによって技術戦略を取締役会のEBITDA目標と同期。M&A後のIT統合を主導し、最大<b>$10M USD</b>の予算をROIベースで厳格に統制。</td>
+                            <td>27年の経験に基づき、OGSMによって技術戦略を取締役会のEBITDA目標と同期。M&A後のIT統合を主導し、最大<b>$10M USD</b>の予算をROIベースで厳格に統制。</td>
                         </tr>
                         <tr>
                             <td><strong>マルチクラウド ＆ FinOps財務統制</strong></td>
@@ -1002,7 +945,7 @@
                         </tr>
                         <tr>
                             <td><strong>事業継続性 (BCP) ＆ 高可用性レジリエンス (SRE)</strong></td>
-                            <td>SRE監視と障害復旧訓練を徹底し、高負荷ゲーム基盤および基幹ERPにおいて<b>99.9%〜99.99%</b>の高可用性を維持、<i>完全無停止（Zero Outage）</i>を達成。</td>
+                            <td>SRE監視と障害復旧訓練を徹底し、高負荷ゲーム基盤および基幹ERPにおいて<b>99.99%〜99.99%</b>の高可用性を維持、<i>完全無停止（Zero Outage）</i>を達成。</td>
                         </tr>
                         <tr>
                             <td><strong>グローバルIT組織統率 ＆ アジャイルコーチング</strong></td>
@@ -1045,7 +988,7 @@
                 <!-- Pane 1: Cross-Industry Governance Matrix -->
                 <div class="console-pane active" id="pane-matrix">
                     <p style="margin-bottom: 20px; font-size: 0.95rem; color: var(--text-muted);">
-                        💡 廖博士の20年以上のキャリアにおける3大領域の核心課題、リスク統制、実装成果の横断対照：
+                        💡 廖博士の27年のキャリアにおける3大領域の核心課題、リスク統制、実装成果の横断対照：
                     </p>
                     <div class="table-container">
                         <table class="ciso-matching-table" style="font-size: 0.9rem;">
@@ -1197,7 +1140,7 @@
                         <div class="philosophy-grid">
                             <div class="lead-stat-card" style="text-align: left; padding: 20px; background: rgba(255, 255, 255, 0.01);">
                                 <h4 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 8px;">1. Reliability is Paramount（信頼性の死守）</h4>
-                                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">いかに先進的なAIであっても、基幹が停止すれば企業の信用は失墜します。厳格な災害復旧訓練と99.9%〜99.99%の事業継続性は必須の受託責任です。</p>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">いかに先進的なAIであっても、基幹が停止すれば企業の信用は失墜します。厳格な災害復旧訓練と99.99%〜99.99%の事業継続性は必須の受託責任です。</p>
                             </div>
                             <div class="lead-stat-card" style="text-align: left; padding: 20px; background: rgba(255, 255, 255, 0.01);">
                                 <h4 style="color: var(--secondary); font-size: 1.1rem; margin-bottom: 8px;">2. 組織のサイロを破壊する</h4>
@@ -1223,7 +1166,7 @@
                     <span class="section-tag">お問い合わせ ｜ Connect</span>
                     <h3>戦略的対話 ＆ 面談リクエスト</h3>
                     <p>
-                        20年以上の実務経験に基づき、学術的厳密性（Ph.D. / SCI論文）と資本配分視野（OGSM / FinOps / TCO最適化）を兼ね備えた「DX・サイバー防護の技術総括役員（CIO / CISO / VP of Tech / フォワードデプロイドAI）」をお探しの取締役会、エグゼクティブサーチパートナー各位からのご連絡を歓迎いたします。
+                        27年の実務経験に基づき、学術的厳密性（Ph.D. / SCI論文）と資本配分視野（OGSM / FinOps / TCO最適化）を兼ね備えた「DX・サイバー防護の技術総括役員（CIO / CISO / VP of Tech / フォワードデプロイドAI）」をお探しの取締役会、エグゼクティブサーチパートナー各位からのご連絡を歓迎いたします。
                     </p>
                     <div class="contact-details-list">
                         <div class="contact-detail-item">
@@ -1241,7 +1184,7 @@
                             </div>
                             <div class="contact-detail-text">
                                 <p>電子メール Email</p>
-                                <p><a href="mailto:Liao.Howard@gmail.com" style="color: inherit; text-decoration: none;">Liao.Howard@gmail.com</a></p>
+                                <p><a href="mailto:liao.howard@gmail.com" style="color: inherit; text-decoration: none;">liao.howard@gmail.com</a></p>
                             </div>
                         </div>
                         <div class="contact-detail-item">
