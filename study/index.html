@@ -1165,15 +1165,15 @@
 
     <!-- Tab Navigation -->
     <nav class="tab-nav">
-      <button type="button" class="tab-btn active" data-tab="tabStrategy">
-        <span>🎯</span> 會考戰略目標與衝刺規劃
-      </button>
-      <button type="button" class="tab-btn" data-tab="tabWeekly">
-        <span>📅</span> 每週教學進度與成果追蹤日誌
-        <span class="tab-badge" id="badgeWeekCount">1 週已記</span>
+      <button type="button" class="tab-btn active" data-tab="tabWeekly">
+        <span>📅</span> 每週教學進度日誌（已記錄 7 週 / 47.5 hr）
+        <span class="tab-badge" id="badgeWeekCount">7 週已記</span>
       </button>
       <button type="button" class="tab-btn" data-tab="tabMonthly">
         <span>🗓️</span> 當月教學成果總表（月報表）
+      </button>
+      <button type="button" class="tab-btn" data-tab="tabStrategy">
+        <span>🎯</span> 會考戰略目標與衝刺規劃
       </button>
       <button type="button" class="tab-btn" data-tab="tabMilestones">
         <span>✅</span> 關鍵里程碑打卡檢核
@@ -1185,7 +1185,7 @@
     </nav>
 
     <!-- TAB 1: 會考戰略目標與衝刺規劃 -->
-    <div id="tabStrategy" class="tab-pane active">
+    <div id="tabStrategy" class="tab-pane">
       
       <!-- Section 1: 目標落點與專項弱點攻堅設定 -->
       <section class="section-card">
@@ -1414,7 +1414,7 @@
     </div>
 
     <!-- TAB 2: 每週教學進度與成果追蹤日誌 (精細名師級回報版) -->
-    <div id="tabWeekly" class="tab-pane">
+    <div id="tabWeekly" class="tab-pane active">
       
       <!-- Stats Bar -->
       <div class="weekly-stats-bar">
@@ -1701,14 +1701,15 @@
     // ==========================================
     // LocalStorage Data Management
     // ==========================================
-    const STORAGE_KEY_WEEKS = 'jiaman_sprint_weeks_v3';
-    const STORAGE_KEY_CHECKS = 'jiaman_sprint_checks_v3';
-    const STORAGE_KEY_MASTERY = 'jiaman_sprint_mastery_v3';
+    const STORAGE_KEY_WEEKS = 'jiaman_sprint_weeks_v4';
+    const STORAGE_KEY_CHECKS = 'jiaman_sprint_checks_v4';
+    const STORAGE_KEY_MASTERY = 'jiaman_sprint_mastery_v4';
 
-    // Default Initial Week (Based exactly on Elsa's real report + 6 Dimensions)
+    // Complete Historical Weeks (11月至12月共 7 週 / 47.5 小時，純時數進度與學習成果，無任何款項字眼)
     const DEFAULT_WEEKS = [
       {
-        weekRange: '12/21～12/26（本週）',
+        weekRange: '12/21～12/26（12月第4週・本週）',
+        monthKey: '2026-12',
         hours: 6.0,
         goal: '國三第 5 冊新課推進 ＋ 1-4 冊會考模擬考錯題全真檢討',
         items: [
@@ -1723,6 +1724,99 @@
         outcome: '時間安排緊迫，在珈蔓高度積極配合下，課堂沒有浪費任何 1 分鐘；自然科 1-4 冊盲點已順利梳理完畢，解題信心顯著增強。',
         tasks: '接續完成數學 1-4 冊錯題本訂正重算，準備下週一接續檢討未完成部分。',
         parentAdvice: '珈蔓在課堂上專注度非常高，請家長多給予正面肯定；近期天氣變化大，請提醒多喝溫水、維持正常作息！'
+      },
+      {
+        weekRange: '12/14～12/20（12月第3週）',
+        monthKey: '2026-12',
+        hours: 6.0,
+        goal: '幾何圓與直線關係推導 ＋ 功與功率計算特訓',
+        items: [
+          { name: '國三數學進度（圓心角、圓周角與切線定理）', hours: '2.0 hr', status: 'done', label: '已完成' },
+          { name: '國三理化進度（功與功率、機械能轉換）', hours: '2.0 hr', status: 'done', label: '已完成' },
+          { name: '模擬考 1-4 冊歷屆題型演練與手寫算式指導', hours: '2.0 hr', status: 'done', label: '已完成' }
+        ],
+        score: '單元測驗幾何圖形：答對率 88%；非選題手寫步驟逐步建立結構',
+        attribution: '加強幾何圖形作輔助線技巧，手寫推理邏輯顯著進步。',
+        outcome: '課堂互動良好，幾何輔助線敏銳度提升，已克服圓心角基本求值瓶頸。',
+        tasks: '完成數學講義 p.72~p.75 幾何精選練習題 8 題。',
+        parentAdvice: '珈蔓學習態度踏實，遇到難題願意深入思考，請家長多鼓勵她的思考耐力。'
+      },
+      {
+        weekRange: '12/07～12/13（12月第2週）',
+        monthKey: '2026-12',
+        hours: 8.0,
+        goal: '高強度連堂衝刺：弦切角性質 ＋ 理化力矩與機械能',
+        items: [
+          { name: '國三數學第 5 冊（圓周角、弦切角及綜合題型）', hours: '3.0 hr', status: 'done', label: '已完成' },
+          { name: '國三理化（機械能守恆、力矩槓桿原理）', hours: '3.0 hr', status: 'done', label: '已完成' },
+          { name: '會考歷屆經典素養題拆解與閱讀理解', hours: '2.0 hr', status: 'done', label: '已完成' }
+        ],
+        score: '課堂抽測力矩與槓桿計算：90 分；弦切角性質掌握度 85%',
+        attribution: '連堂 8 小時專注度維持優異，物理力學公式轉換流暢。',
+        outcome: '高密度授課下珈蔓展現極佳抗壓性，理化受力圖繪製正確率大幅提升。',
+        tasks: '整理力矩與浮力整合型錯題 5 題於錯題本。',
+        parentAdvice: '本週課量較重，珈蔓表現優異，請家長適度安排週末放鬆、補充營養。'
+      },
+      {
+        weekRange: '11/30～12/06（12月第1週）',
+        monthKey: '2026-12',
+        hours: 7.0,
+        goal: '段考前夕重點章節總複習 ＋ 理化實驗器材觀念加固',
+        items: [
+          { name: '國三上第 5 冊數學幾何進度與段考題型精講', hours: '3.5 hr', status: 'done', label: '已完成' },
+          { name: '國三理化核心實驗觀念與變因分析總整理', hours: '3.5 hr', status: 'done', label: '已完成' }
+        ],
+        score: '段考前全真模擬：數學 84 分，理化 86 分',
+        attribution: '基本題答題穩健，已減少非必要之計算失誤。',
+        outcome: '段考重點全面掃描完畢，核心概念扎實，答題信心充足。',
+        tasks: '複習段考歷屆考古題 1 回並確實訂正。',
+        parentAdvice: '請家長協助維持考前規律作息，以平常心應考即可！'
+      },
+      {
+        weekRange: '11/23～11/29（11月第4週）',
+        monthKey: '2026-11',
+        hours: 7.5,
+        goal: '三角形三心性質突破 ＋ 酸鹼鹽中和反應計算',
+        items: [
+          { name: '國三數學幾何相似形性質與外心、內心、重心', hours: '3.5 hr', status: 'done', label: '已完成' },
+          { name: '國三理化酸鹼鹽中和滴定、莫耳濃度計算', hours: '2.5 hr', status: 'done', label: '已完成' },
+          { name: '國二自然生物遺傳棋盤方格跨冊複習', hours: '1.5 hr', status: 'done', label: '已完成' }
+        ],
+        score: '酸鹼滴定與莫耳濃度單元小考：85 分',
+        attribution: '三心幾何輔助線理解清晰，化學計算單位轉換正確。',
+        outcome: '三心概念順利建立，解決過去對外心內心公式混淆的困擾。',
+        tasks: '完成講義重心面積比練習題 6 題。',
+        parentAdvice: '珈蔓在幾何邏輯推理上表現亮眼，可多鼓勵其自主推導。'
+      },
+      {
+        weekRange: '11/16～11/22（11月第3週）',
+        monthKey: '2026-11',
+        hours: 6.0,
+        goal: '相似形面積比體積比 ＋ 電解質酸鹼鹽性質',
+        items: [
+          { name: '國三數學相似形判定定理與應用題', hours: '3.0 hr', status: 'done', label: '已完成' },
+          { name: '國三理化電解質解離說、阿瑞尼斯酸鹼定義', hours: '3.0 hr', status: 'done', label: '已完成' }
+        ],
+        score: '相似形基礎檢測：90 分；化學解離反應式：82 分',
+        attribution: '離子化學式配平偶有小疏忽，已加強重複檢核習慣。',
+        outcome: '理解幾何母子相似性質，能夠主動找出相似三角形。',
+        tasks: '訂正化學反應式錯題 4 題。',
+        parentAdvice: '請提醒珈蔓書寫算式時字跡保持工整，有助於自我檢查。'
+      },
+      {
+        weekRange: '11/09～11/15（11月第2週）',
+        monthKey: '2026-11',
+        hours: 7.0,
+        goal: '會考衝刺專用講義建立 ＋ 牛頓運動定律深耕',
+        items: [
+          { name: '國三數學會考專用衝刺教材導入與診斷測驗', hours: '3.5 hr', status: 'done', label: '已完成' },
+          { name: '國三理化牛頓第二運動定律 (F=ma) 受力分析', hours: '3.5 hr', status: 'done', label: '已完成' }
+        ],
+        score: '初次診斷測驗落點：數學 B++，自然 A',
+        attribution: '數學幾何概念需加強跨冊串聯；自然科圖表判讀能力良好。',
+        outcome: '確立 11～5 月數理衝刺教材體系，珈蔓快速進入衝刺狀態。',
+        tasks: '熟記牛頓運動定律三公式並完成課後基礎題 10 題。',
+        parentAdvice: '全新講義已就位，孩子學習動機強烈，親師共同攜手衝刺！'
       }
     ];
 
@@ -2146,50 +2240,53 @@
       setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    // Generate Full Strategy Text for LINE
-    document.getElementById('btnGenerate').addEventListener('click', () => {
-      const mathG = document.getElementById('mathGrade').value;
-      const mathC = document.getElementById('mathChoiceFocus').value;
-      const mathNC = document.getElementById('mathNonChoiceFocus').value;
+    // Generate Full Strategy Text for LINE (Optional / Guarded)
+    const btnGen = document.getElementById('btnGenerate');
+    if (btnGen) {
+      btnGen.addEventListener('click', () => {
+        const mathG = document.getElementById('mathGrade').value;
+        const mathC = document.getElementById('mathChoiceFocus').value;
+        const mathNC = document.getElementById('mathNonChoiceFocus').value;
 
-      const sciG = document.getElementById('scienceGrade').value;
-      const physChem = document.getElementById('physChemFocus').value;
-      const bioEarth = document.getElementById('bioEarthFocus').value;
+        const sciG = document.getElementById('scienceGrade').value;
+        const physChem = document.getElementById('physChemFocus').value;
+        const bioEarth = document.getElementById('bioEarthFocus').value;
 
-      const s1F = document.getElementById('s1Focus').value;
-      const s1H = document.getElementById('s1Hours').value;
-      const s2F = document.getElementById('s2Focus').value;
-      const s2H = document.getElementById('s2Hours').value;
-      const s3F = document.getElementById('s3Focus').value;
-      const s3H = document.getElementById('s3Hours').value;
+        const s1F = document.getElementById('s1Focus').value;
+        const s1H = document.getElementById('s1Hours').value;
+        const s2F = document.getElementById('s2Focus').value;
+        const s2H = document.getElementById('s2Hours').value;
+        const s3F = document.getElementById('s3Focus').value;
+        const s3H = document.getElementById('s3Hours').value;
 
-      const text = `【珈蔓 1～5月會考數理衝刺目標與深度階段規劃表】\n\n` +
-        `🎯 一、會考數理目標與專項攻堅：\n` +
-        `【國中數學】目標：${mathG}\n` +
-        `・選擇題策略：${mathC.replace(/\n/g, ' ')}\n` +
-        `・非選擇題手寫：${mathNC.replace(/\n/g, ' ')}\n\n` +
-        `【國中自然】目標：${sciG}\n` +
-        `・理化核心攻堅：${physChem.replace(/\n/g, ' ')}\n` +
-        `・生物地科圖表：${bioEarth.replace(/\n/g, ' ')}\n\n` +
-        `📅 二、三階段衝刺時程規劃：\n` +
-        `1.【1～2月寒假・進度收尾與 1-4 冊盲點清零】\n` +
-        `  ・重點：${s1F.replace(/\n/g, ' ')}\n` +
-        `  ・時數：${s1H}\n\n` +
-        `2.【3～4月開學・全真模考與跨冊真題整合】\n` +
-        `  ・重點：${s2F.replace(/\n/g, ' ')}\n` +
-        `  ・時數：${s2H}\n\n` +
-        `3.【5月考前衝刺・錯題本清零與心態鎖分】\n` +
-        `  ・重點：${s3F.replace(/\n/g, ' ')}\n` +
-        `  ・時數：${s3H}\n\n` +
-        `📝 三、落實機制：\n` +
-        `・落實錯題本重做清零機制，強化非選題手寫步驟完整度，家長全力配合生活作息與後勤支持！`;
+        const text = `【珈蔓 1～5月會考數理衝刺目標與深度階段規劃表】\n\n` +
+          `🎯 一、會考數理目標與專項攻堅：\n` +
+          `【國中數學】目標：${mathG}\n` +
+          `・選擇題策略：${mathC.replace(/\n/g, ' ')}\n` +
+          `・非選擇題手寫：${mathNC.replace(/\n/g, ' ')}\n\n` +
+          `【國中自然】目標：${sciG}\n` +
+          `・理化核心攻堅：${physChem.replace(/\n/g, ' ')}\n` +
+          `・生物地科圖表：${bioEarth.replace(/\n/g, ' ')}\n\n` +
+          `📅 二、三階段衝刺時程規劃：\n` +
+          `1.【1～2月寒假・進度收尾與 1-4 冊盲點清零】\n` +
+          `  ・重點：${s1F.replace(/\n/g, ' ')}\n` +
+          `  ・時數：${s1H}\n\n` +
+          `2.【3～4月開學・全真模考與跨冊真題整合】\n` +
+          `  ・重點：${s2F.replace(/\n/g, ' ')}\n` +
+          `  ・時數：${s2H}\n\n` +
+          `3.【5月考前衝刺・錯題本清零與心態鎖分】\n` +
+          `  ・重點：${s3F.replace(/\n/g, ' ')}\n` +
+          `  ・時數：${s3H}\n\n` +
+          `📝 三、落實機制：\n` +
+          `・落實錯題本重做清零機制，強化非選題手寫步驟完整度，家長全力配合生活作息與後勤支持！`;
 
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('📋 已複製整份規劃文字！可直接貼在 LINE 傳送');
-      }).catch(() => {
-        showToast('文字已生成，請手動複製！');
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('📋 已複製整份規劃文字！可直接貼在 LINE 傳送');
+        }).catch(() => {
+          showToast('文字已生成，請手動複製！');
+        });
       });
-    });
+    }
 
     // Reset button
     document.getElementById('btnReset').addEventListener('click', () => {
