@@ -1582,6 +1582,15 @@
         <button type="button" class="btn-close" id="btnCloseModal">&times;</button>
       </div>
 
+      <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+        <div style="font-size: 13px; color: #92400E; font-weight: 600;">
+          💡 <strong>以 Elsa 老師這週（12/21～12/26）回報作為標準範例</strong>
+        </div>
+        <button type="button" class="btn btn-outline-gold" style="padding: 5px 12px; font-size: 12px;" onclick="loadTeacherSample()">
+          <span>📋</span> 一鍵載入本週範本微調
+        </button>
+      </div>
+
       <form id="weekForm">
         <input type="hidden" id="editIndex" value="-1">
 
@@ -2047,6 +2056,19 @@
       saveWeeks();
       showToast('✅ 回報成功！成果已儲存並同步至資料庫');
     });
+
+    window.loadTeacherSample = function() {
+      document.getElementById('inpWeekRange').value = '12/21～12/26（本週範例）';
+      document.getElementById('inpWeekHours').value = 6.0;
+      document.getElementById('inpWeekGoal').value = '國三第 5 冊新課推進 ＋ 1-4 冊會考模擬考錯題全真檢討';
+      document.getElementById('inpWeekItems').value = "1. 國三數學進度（幾何圓形性質）：1.5 hr（已完成）\n2. 國三理化進度（功與能量轉換）：1.5 hr（已完成）\n3. 會考模考 1-4 冊自然科檢討：2 hr (已完成)\n4. 會考模考 1-4 冊數學科檢討：1 hr (尚未完成)";
+      document.getElementById('inpWeekScore').value = '會考模考自然科：換算達 A+ 級水準；數學科尚餘後段非選題待檢討';
+      document.getElementById('inpWeekAttribution').value = '觀念盲點：圓周角與弦切角轉換；計算粗心：正負號移項 1 處失誤；解題速度：自然圖表題答題節奏穩定。';
+      document.getElementById('inpWeekOutcome').value = '時間安排緊迫，在珈蔓高度積極配合下，課堂沒有浪費任何 1 分鐘；自然科 1-4 冊盲點已順利梳理完畢，解題信心顯著增強。';
+      document.getElementById('inpWeekTask').value = '接續完成數學 1-4 冊錯題本訂正重算，準備下週一接續檢討未完成部分。';
+      document.getElementById('inpWeekParentAdvice').value = '珈蔓在課堂上專注度非常高，請家長多給予正面肯定；近期天氣變化大，請提醒多喝溫水、維持正常作息！';
+      showToast('📋 已載入老師本週回報範本，可直接微調！');
+    };
 
     window.editWeek = function(idx) {
       const w = weeksData[idx];
