@@ -2,8 +2,8 @@
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>珈蔓 116年國中教育會考 數理衝刺目標與每週進度互動平台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>珈蔓 國三會考數理衝刺 ‧ 課後教學日誌互動平台</title>
   <style>
     :root {
       --bg-page: #FBF9F5;
@@ -21,7 +21,6 @@
       --success-light: #D1FAE5;
       --info: #2563EB;
       --info-light: #DBEAFE;
-      --warning: #D97706;
       --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
       --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
       --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
@@ -39,7 +38,7 @@
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", sans-serif;
       line-height: 1.6;
-      padding: 24px 16px 40px 16px;
+      padding: 20px 14px 48px 14px;
     }
 
     .container {
@@ -52,8 +51,8 @@
       background: linear-gradient(135deg, #FFFDF9 0%, #FFF8E7 100%);
       border: 1px solid #ECD9B8;
       border-radius: var(--radius);
-      padding: 24px 28px;
-      margin-bottom: 20px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-sm);
       position: relative;
       overflow: hidden;
@@ -72,13 +71,13 @@
     .header-title-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
     }
 
     .header-title {
-      font-size: 23px;
+      font-size: 22px;
       font-weight: 700;
       color: #78350F;
       letter-spacing: -0.02em;
@@ -93,7 +92,7 @@
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       box-shadow: 0 2px 6px rgba(120, 53, 15, 0.25);
       border: 1px solid #B45309;
     }
@@ -101,16 +100,16 @@
     .countdown-boxes {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .timer-unit-box {
       background: rgba(0, 0, 0, 0.35);
       border: 1px solid rgba(253, 230, 138, 0.3);
-      border-radius: 6px;
-      padding: 2px 6px;
+      border-radius: 5px;
+      padding: 2px 5px;
       text-align: center;
-      min-width: 36px;
+      min-width: 34px;
     }
 
     .timer-unit-box.sec-box {
@@ -125,7 +124,7 @@
 
     .timer-digit {
       color: #FDE68A;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       display: block;
@@ -134,156 +133,58 @@
 
     .timer-lbl {
       color: #D1D5DB;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 600;
       display: block;
     }
 
     .header-meta {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+      padding-top: 12px;
       border-top: 1px dashed #E2D5BC;
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
     .meta-item strong {
       color: var(--primary-hover);
-      margin-right: 6px;
-    }
-
-    /* Synchronous Visual Progress Roadmap Bar */
-    .roadmap-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .roadmap-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .roadmap-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #78350F;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .progress-bar-container {
-      width: 100%;
-      height: 10px;
-      background: #F3EFE6;
-      border-radius: 9999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-      position: relative;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #D97706 0%, #059669 100%);
-      width: 30%;
-      border-radius: 9999px;
-      transition: width 0.4s ease;
-    }
-
-    /* Timeline Stepper */
-    .timeline-steps {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      position: relative;
-    }
-
-    @media (max-width: 768px) {
-      .timeline-steps {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-    }
-
-    .timeline-step {
-      background: #FAF8F5;
-      border: 1px solid #EDE5D8;
-      border-radius: 8px;
-      padding: 12px 14px;
-      position: relative;
-      transition: all 0.15s ease;
-      cursor: pointer;
-    }
-
-    .timeline-step:hover {
-      background: #FFFDF9;
-      border-color: #D6C7B0;
-      transform: translateY(-1px);
-    }
-
-    .timeline-step.active {
-      border-color: var(--gold);
-      background: #FFFBEB;
-      box-shadow: 0 0 0 1px var(--gold);
-    }
-
-    .step-time {
-      font-size: 11px;
-      font-weight: 700;
-      color: #92400E;
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .step-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: #1F2937;
-      margin-bottom: 4px;
-    }
-
-    .step-desc {
-      font-size: 11.5px;
-      color: #6B7280;
-      line-height: 1.4;
+      margin-right: 4px;
     }
 
     /* Tab Switcher */
     .tab-nav {
       display: flex;
-      gap: 10px;
-      margin-bottom: 22px;
+      gap: 8px;
+      margin-bottom: 20px;
       border-bottom: 2px solid #E5E0D4;
       padding-bottom: 2px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tab-nav::-webkit-scrollbar {
+      display: none;
     }
 
     .tab-btn {
       background: transparent;
       border: none;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       color: #6B7280;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 8px 8px 0 0;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       transition: all 0.15s ease;
-      position: relative;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tab-btn:hover {
@@ -323,17 +224,16 @@
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius);
-      padding: 24px 28px;
-      margin-bottom: 22px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.2s ease;
     }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       padding-bottom: 12px;
       border-bottom: 1px solid #F1ECE1;
       flex-wrap: wrap;
@@ -346,104 +246,168 @@
       color: #92400E;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .section-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    /* Form Controls */
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 6px;
-    }
-
-    .form-label span.sub {
-      font-weight: normal;
-      color: var(--text-muted);
-      font-size: 12px;
-      margin-left: 6px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 9px 13px;
-      border: 1px solid #D1D5DB;
-      border-radius: 7px;
-      font-size: 13.5px;
-      color: var(--text-main);
-      background-color: #FFFFFF;
-      transition: all 0.15s ease-in-out;
-      outline: none;
-    }
-
-    .form-control:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
-    }
-
-    textarea.form-control {
-      min-height: 84px;
-      resize: vertical;
-      font-family: inherit;
-      line-height: 1.5;
-    }
-
-    /* Target Picker Chips */
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 4px;
-      margin-bottom: 10px;
-    }
-
-    .chip-btn {
-      background: #F3F4F6;
-      border: 1px solid #D1D5DB;
-      color: #4B5563;
-      padding: 5px 12px;
-      border-radius: 6px;
       font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Stats Bar */
+    .weekly-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
       font-weight: 600;
-      cursor: pointer;
+      margin-bottom: 3px;
+    }
+
+    .stat-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: #78350F;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-val span.unit {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 3px;
+    }
+
+    /* Weekly Card Item */
+    .week-card {
+      background: #FFFFFF;
+      border: 1px solid #E8DFCF;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
       transition: all 0.15s ease;
     }
 
-    .chip-btn:hover {
-      background: #E5E7EB;
+    .week-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: #D6C7B0;
     }
 
-    .chip-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
-      box-shadow: 0 1px 3px rgba(180, 83, 9, 0.3);
+    .week-card.current {
+      border-left: 5px solid var(--gold);
     }
 
-    .grid-2 {
+    .week-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .week-card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #78350F;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .week-badge-hours {
+      background: #FEF3C7;
+      color: #B45309;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid #FDE68A;
+    }
+
+    .item-list-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+
+    .item-list-table th, .item-list-table td {
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 1px solid #F3EFE6;
+    }
+
+    .item-list-table th {
+      background: #FAF7F0;
+      color: #78350F;
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    .tag-status {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .tag-status.done {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .tag-status.ongoing {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .week-details-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
+    .detail-box {
+      background: #FAF8F5;
+      border: 1px solid #EDE5D8;
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #374151;
+    }
+
+    .detail-box-title {
+      font-weight: 700;
+      color: #78350F;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .week-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
     }
 
     /* Sub-card Box */
@@ -464,427 +428,28 @@
       gap: 8px;
     }
 
-    /* Checklist */
-    .checklist-container {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 18px;
     }
 
-    .check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: #FFFFFF;
-      border: 1px solid #E8DFCF;
-      border-radius: 8px;
-      padding: 10px 14px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
 
-    .check-item:hover {
-      border-color: var(--gold);
-      background: #FFFDF9;
-    }
-
-    .check-item.done {
-      background: #F0FDF4;
-      border-color: #A7F3D0;
-    }
-
-    .check-item input[type="checkbox"] {
-      margin-top: 3px;
-      cursor: pointer;
-      width: 16px;
-      height: 16px;
-      accent-color: var(--success);
-    }
-
-    .check-label {
+    /* Buttons */
+    .btn {
+      padding: 8px 16px;
+      border-radius: 7px;
       font-size: 13.5px;
       font-weight: 600;
-      color: #1F2937;
-      flex: 1;
-    }
-
-    .check-item.done .check-label {
-      text-decoration: line-through;
-      color: #6B7280;
-    }
-
-    .check-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 4px;
-      background: #FEF3C7;
-      color: #92400E;
-    }
-
-    /* Skill Slider Row */
-    .skill-slider-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .skill-slider-label {
-      font-size: 13px;
-      font-weight: 600;
-      width: 160px;
-      color: #374151;
-    }
-
-    .skill-slider {
-      flex: 1;
-      accent-color: var(--gold);
       cursor: pointer;
-    }
-
-    .skill-slider-val {
-      font-size: 13px;
-      font-weight: 700;
-      color: #B45309;
-      width: 50px;
-      text-align: right;
-    }
-
-    /* Stage Boxes */
-    .stage-box {
-      background: #FAF7F0;
-      border: 1px solid #E8DFCF;
-      border-radius: 9px;
-      padding: 18px 20px;
-      margin-bottom: 18px;
-    }
-
-    .stage-box:last-child {
-      margin-bottom: 0;
-    }
-
-    .stage-title {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: #78350F;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .stage-badge {
-      background: #FDE68A;
-      color: #78350F;
-      font-size: 11.5px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 600;
-    }
-
-    /* ========================================= */
-    /* Weekly Log Module Styling                 */
-    /* ========================================= */
-    .weekly-stats-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .stat-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 16px 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .stat-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: #78350F;
-      letter-spacing: -0.02em;
-    }
-
-    .stat-val span.unit {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-muted);
-      margin-left: 4px;
-    }
-
-    /* Teaching Standards Card */
-    .standards-card {
-      background: linear-gradient(135deg, #FFFDF8 0%, #FFFBEB 100%);
-      border: 1px solid #FDE68A;
-      border-radius: 10px;
-      padding: 18px 22px;
-      margin-bottom: 22px;
-    }
-
-    .standards-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #92400E;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .standards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px;
-      font-size: 12.5px;
-      color: #4B5563;
-    }
-
-    .standards-item {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #ECD9B8;
-      border-radius: 7px;
-      padding: 10px 12px;
-    }
-
-    .standards-item strong {
-      color: #78350F;
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    /* Weekly Card Item */
-    .week-card {
-      background: #FFFFFF;
-      border: 1px solid #E8DFCF;
-      border-radius: 10px;
-      padding: 22px 24px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-sm);
-      position: relative;
-      transition: all 0.2s ease;
-    }
-
-    .week-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: #D6C7B0;
-    }
-
-    .week-card.current {
-      border-left: 6px solid var(--gold);
-    }
-
-    .week-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed #EDE5D8;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .week-card-title {
-      font-size: 16.5px;
-      font-weight: 700;
-      color: #78350F;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .week-badge-hours {
-      background: #FEF3C7;
-      color: #B45309;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 6px;
-      border: 1px solid #FDE68A;
-    }
-
-    .item-list-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-bottom: 14px;
-    }
-
-    .item-list-table th, .item-list-table td {
-      padding: 8px 10px;
-      text-align: left;
-      border-bottom: 1px solid #F3EFE6;
-    }
-
-    .item-list-table th {
-      background: #FAF7F0;
-      color: #78350F;
-      font-weight: 600;
-      font-size: 12px;
-    }
-
-    .tag-status {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .tag-status.done {
-      background: #D1FAE5;
-      color: #065F46;
-    }
-
-    .tag-status.ongoing {
-      background: #FEF3C7;
-      color: #92400E;
-    }
-
-    /* Diagnostics & Details Grid inside Week Card */
-    .week-details-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .detail-box {
-      background: #FAF8F5;
-      border: 1px solid #EDE5D8;
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: #374151;
-    }
-
-    .detail-box-title {
-      font-weight: 700;
-      color: #78350F;
-      margin-bottom: 6px;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13.5px;
-    }
-
-    .pill-attribution {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 11.5px;
-      font-weight: 600;
-      margin-right: 6px;
-      margin-top: 4px;
-    }
-
-    .pill-attribution.concept {
-      background: #EFF6FF;
-      color: #1D4ED8;
-      border: 1px solid #BFDBFE;
-    }
-
-    .pill-attribution.careless {
-      background: #FEF2F2;
-      color: #B91C1C;
-      border: 1px solid #FECACA;
-    }
-
-    .pill-attribution.speed {
-      background: #FFFBEB;
-      color: #B45309;
-      border: 1px solid #FDE68A;
-    }
-
-    .week-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    /* Modal / Form for New Week */
-    .modal-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 1000;
-      padding: 16px;
-    }
-
-    .modal-overlay.show {
-      display: flex;
-    }
-
-    .modal-window {
-      background: #FFFFFF;
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 720px;
-      max-height: 92vh;
-      overflow-y: auto;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid #ECD9B8;
-      padding: 24px 28px;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #F1ECE1;
-    }
-
-    .modal-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #78350F;
-    }
-
-    .btn-close {
-      background: none;
-      border: none;
-      font-size: 20px;
-      color: #9CA3AF;
-      cursor: pointer;
-    }
-
-    .btn-close:hover {
-      color: #1F2937;
-    }
-
-    .btn {
-      padding: 9px 18px;
-      border-radius: 7px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
       transition: all 0.15s ease;
       border: none;
     }
@@ -908,17 +473,14 @@
       background: #F3F4F6;
     }
 
-    .btn-danger-sm {
-      background: transparent;
-      border: 1px solid #FCA5A5;
-      color: #DC2626;
-      font-size: 11.5px;
-      padding: 4px 8px;
-      border-radius: 5px;
+    .btn-outline-gold {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      color: #92400E;
     }
 
-    .btn-danger-sm:hover {
-      background: #FEE2E2;
+    .btn-outline-gold:hover {
+      background: #FEF3C7;
     }
 
     .btn-copy-sm {
@@ -934,7 +496,107 @@
       background: #E5E7EB;
     }
 
-    /* Toast Notification */
+    .btn-danger-sm {
+      background: transparent;
+      border: 1px solid #FCA5A5;
+      color: #DC2626;
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border-radius: 5px;
+    }
+
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #D1D5DB;
+      border-radius: 7px;
+      font-size: 14px;
+      color: var(--text-main);
+      background-color: #FFFFFF;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+    }
+
+    textarea.form-control {
+      min-height: 75px;
+      resize: vertical;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-window {
+      background: #FFFFFF;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid #ECD9B8;
+      padding: 22px 26px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #F1ECE1;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #78350F;
+    }
+
+    .btn-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: #9CA3AF;
+      cursor: pointer;
+    }
+
+    /* Toast */
     .toast {
       position: fixed;
       top: 20px;
@@ -942,7 +604,7 @@
       transform: translateX(-50%) translateY(-20px);
       background: #1F2937;
       color: #FFFFFF;
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: 9999px;
       font-size: 13px;
       opacity: 0;
@@ -957,109 +619,78 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Educational Visual Concept Cards */
+    .visual-concept-card {
+      background: #FFFFFF;
+      border: 1px solid #E8DFCF;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .visual-concept-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .visual-concept-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #78350F;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .visual-diagram-box {
+      background: #FAF8F5;
+      border: 1px solid #EDE5D8;
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .concept-keypoint-list {
+      font-size: 12.5px;
+      color: #4B5563;
+      line-height: 1.6;
+    }
+
+    .concept-keypoint-list li {
+      margin-bottom: 4px;
+      list-style-position: inside;
+    }
+
     @media (max-width: 640px) {
       body {
-        padding: 16px 10px 40px 10px;
-        font-size: 14.5px;
-      }
-      .container {
-        max-width: 100%;
+        padding: 14px 10px 40px 10px;
       }
       .header-card {
-        padding: 18px 16px;
-        border-radius: 10px;
-        margin-bottom: 14px;
+        padding: 16px 14px;
       }
       .header-title {
-        font-size: 19px;
+        font-size: 18px;
       }
       .countdown-widget {
         width: 100%;
         justify-content: space-between;
-        padding: 8px 12px;
-        font-size: 12px;
-      }
-      .countdown-boxes {
-        gap: 3px;
-      }
-      .timer-unit-box {
-        min-width: 32px;
-        padding: 2px 4px;
-      }
-      .timer-digit {
-        font-size: 13.5px;
-      }
-      .header-meta {
-        grid-template-columns: 1fr;
-        gap: 8px;
-        font-size: 13px;
-      }
-      .tab-nav {
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        -webkit-overflow-scrolling: touch;
-        gap: 6px;
-        margin-bottom: 16px;
-        scrollbar-width: none;
-      }
-      .tab-nav::-webkit-scrollbar {
-        display: none;
-      }
-      .tab-btn {
-        padding: 8px 14px;
-        font-size: 13.5px;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      .section-card {
-        padding: 16px 14px;
-        margin-bottom: 16px;
-        border-radius: 10px;
-      }
-      .section-title {
-        font-size: 16px;
       }
       .grid-2, .grid-3 {
         grid-template-columns: 1fr;
-        gap: 14px;
       }
       .form-control {
-        font-size: 16px; /* Prevents auto-zoom on iOS Safari */
-        padding: 10px 12px;
-      }
-      .btn {
-        padding: 9px 8px;
-        font-size: 12.5px;
-        min-height: 44px;
-        flex: 1;
-        justify-content: center;
+        font-size: 16px; /* Prevents auto-zoom on iOS */
       }
       .modal-window {
-        padding: 18px 16px;
-        max-height: 88vh;
-        border-radius: 14px 14px 0 0;
-      }
-      .check-item {
-        padding: 12px 14px;
-        min-height: 46px;
-      }
-    }
-
-    @media print {
-      body {
-        background: #FFFFFF;
-        padding: 0;
-      }
-      .action-bar, .toast, .tab-nav, .modal-overlay {
-        display: none !important;
-      }
-      .tab-pane {
-        display: block !important;
-      }
-      .section-card {
-        box-shadow: none;
-        border: 1px solid #CCC;
-        page-break-inside: avoid;
+        padding: 16px 14px;
       }
     }
   </style>
@@ -1072,11 +703,11 @@
     <header class="header-card">
       <div class="header-title-row">
         <div>
-          <h1 class="header-title">珈蔓 國三會考數理衝刺目標與每週進度互動平台</h1>
-          <p style="font-size: 13px; color: #8A6D3B; margin-top: 4px;">由 Elsa 靜老師專業指導 ‧ 弱點攻堅 ‧ 全景時程進度表 ‧ 精細教學回報標準 ‧ 2027年5月中旬國中會考決戰</p>
+          <h1 class="header-title">珈蔓 國三會考數理衝刺 ‧ 課後教學日誌互動平台</h1>
+          <p style="font-size: 12.5px; color: #8A6D3B; margin-top: 3px;">由 Elsa 靜老師專業指導 ‧ 課後即時回報 ‧ 2027年5月中旬國中會考決戰</p>
         </div>
         <div class="countdown-widget" id="countdownWidget">
-          <span>⏳ 距離 116 年會考決戰倒數：</span>
+          <span>⏳ 距離 116 年會考倒數：</span>
           <div class="countdown-boxes">
             <div class="timer-unit-box"><span class="timer-digit" id="cdDays">--</span><span class="timer-lbl">天</span></div>
             <div class="timer-unit-box"><span class="timer-digit" id="cdHours">--</span><span class="timer-lbl">時</span></div>
@@ -1087,385 +718,252 @@
       </div>
 
       <div class="header-meta">
-        <div class="meta-item"><strong>指導學員：</strong>珈蔓（國三應屆）</div>
+        <div class="meta-item"><strong>學員：</strong>珈蔓（國三應屆）</div>
         <div class="meta-item"><strong>專任教學：</strong>Elsa (陳*靜) 老師</div>
-        <div class="meta-item"><strong>衝刺科目：</strong>國中數學（代數/幾何/統計/非選）、自然科（理化/生物/地科）</div>
-        <div class="meta-item"><strong>當前進度：</strong>國三上第 5 冊新課收尾 ＋ 1-4 冊模擬考全真錯題深入檢討</div>
+        <div class="meta-item"><strong>衝刺主科：</strong>國中數學（非選/幾何）、自然科（理化/地科/生物）</div>
+        <div class="meta-item"><strong>目標考期：</strong>116 年 5 月中旬（會考目標數理 A++）</div>
       </div>
     </header>
 
-    <!-- Synchronous Visual Progress Roadmap Bar (全景時程進度表) -->
-    <div class="roadmap-card">
-      <div class="roadmap-header">
-        <div class="roadmap-title">
-          <span>🗺️</span> 116 年會考衝刺全景時程進度表（2027年1月～5月）
-        </div>
-        <div style="font-size: 13px; font-weight: 700; color: #B45309;">
-          整體戰略達成率：<span id="overallPercent">30%</span>
-        </div>
-      </div>
-
-      <div class="progress-bar-container">
-        <div class="progress-bar-fill" id="progressBarFill" style="width: 30%;"></div>
-      </div>
-
-      <div class="timeline-steps">
-        <div class="timeline-step active" onclick="switchTimeline(0)">
-          <div class="step-time"><span>12月～1月</span><span>📍進行中</span></div>
-          <div class="step-name">第 5 冊收尾 ＋ 1-4 冊檢討</div>
-          <div class="step-desc">圓形幾何、地科地質、1-4 冊全真模考錯題訂正</div>
-        </div>
-
-        <div class="timeline-step" onclick="switchTimeline(1)">
-          <div class="step-time"><span>1月寒假～2月</span><span>超前超車</span></div>
-          <div class="step-name">第 6 冊新課超前結清</div>
-          <div class="step-desc">二次函數、機率、力與運動、電流磁效應全部刷完</div>
-        </div>
-
-        <div class="timeline-step" onclick="switchTimeline(2)">
-          <div class="step-time"><span>3月中旬</span><span>第 3 模檢驗</span></div>
-          <div class="step-name">3 模實戰 ＋ 非選手寫</div>
-          <div class="step-desc">全中模範圍 1-5 冊，數學非選步驟 6 分滿分鍛鍊</div>
-        </div>
-
-        <div class="timeline-step" onclick="switchTimeline(3)">
-          <div class="step-time"><span>4月中旬</span><span>第 4 模衝刺</span></div>
-          <div class="step-name">4 模全真 ＋ 歷屆整合</div>
-          <div class="step-desc">全範圍 1-6 冊模擬考，近 5 年會考真題計時配速</div>
-        </div>
-
-        <div class="timeline-step" onclick="switchTimeline(4)">
-          <div class="step-time"><span>5月 5/1～5/16</span><span>🏆決戰會考</span></div>
-          <div class="step-name">錯題本二刷 ＋ 鎖分</div>
-          <div class="step-desc">排查所有高頻錯題，劃卡防粗心 SOP，數理直取 A++</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tab Navigation -->
+    <!-- Tab Navigation (主頁為每次教學日誌) -->
     <nav class="tab-nav">
       <button type="button" class="tab-btn active" data-tab="tabWeekly">
-        <span>📅</span> 每週教學進度日誌（已記錄 7 週 / 47.5 hr）
-        <span class="tab-badge" id="badgeWeekCount">7 週已記</span>
+        <span>📖</span> 每次教學日誌 (主頁)
+        <span class="tab-badge" id="badgeWeekCount">7 次已記</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="tabVisuals">
+        <span>🖼️</span> 數理核心考點圖解 (互動教學)
       </button>
       <button type="button" class="tab-btn" data-tab="tabMonthly">
-        <span>🗓️</span> 當月教學成果總表（月報表）
+        <span>🗓️</span> 當月成果總表
       </button>
       <button type="button" class="tab-btn" data-tab="tabStrategy">
-        <span>🎯</span> 會考戰略目標與衝刺規劃
+        <span>🎯</span> 會考目標與全景規劃 (下一層)
       </button>
       <button type="button" class="tab-btn" data-tab="tabMilestones">
-        <span>✅</span> 關鍵里程碑打卡檢核
-        <span class="tab-badge" id="badgeCheckCount">3 / 10 完成</span>
+        <span>✅</span> 關鍵里程碑打卡
       </button>
       <button type="button" class="tab-btn" data-tab="tabMastery">
-        <span>📊</span> 數理核心能力掌握度評估
+        <span>📊</span> 數理掌握度評估
       </button>
     </nav>
 
-    <!-- TAB 1: 會考戰略目標與衝刺規劃 -->
-    <div id="tabStrategy" class="tab-pane">
+    <!-- ======================================================== -->
+    <!-- TAB 1: 每次教學日誌 (主頁) - 純粹、專注、乾淨，最新置頂 -->
+    <!-- ======================================================== -->
+    <div id="tabWeekly" class="tab-pane active">
       
-      <!-- Section 1: 目標落點與專項弱點攻堅設定 -->
+      <!-- Compact Stats Bar -->
+      <div class="weekly-stats-bar">
+        <div class="stat-card">
+          <div class="stat-label">累積授課總時數</div>
+          <div class="stat-val" id="statTotalHours">47.5 <span class="unit">小時 (hr)</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">已記錄授課次數</div>
+          <div class="stat-val" id="statTotalWeeks">7 <span class="unit">次</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">最新模擬考落點</div>
+          <div class="stat-val" style="color:#059669;">A+ 級 <span class="unit">精熟高標</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">會考決戰倒數</div>
+          <div class="stat-val">約 20 <span class="unit">週</span></div>
+        </div>
+      </div>
+
+      <!-- Action Row (乾淨內嵌，非手機底欄) -->
+      <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:9px; padding:12px 18px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; box-shadow:var(--shadow-sm);">
+        <div>
+          <div style="font-size:14.5px; font-weight:700; color:#78350F;">
+            <span>📚</span> 歷次課後教學日誌串流（最新週次置頂）
+          </div>
+          <div style="font-size:12px; color:#6B7280; margin-top:2px;">
+            每次授課後點擊右側按鈕快速回報，系統自動同步歸檔至資料庫
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnOpenNewWeekModal" style="padding:8px 16px;">
+          <span>✍️</span> 建立新教學日誌
+        </button>
+      </div>
+
+      <!-- Teaching Logs Stream Container -->
+      <div id="weeklyContainer">
+        <!-- Rendered by JavaScript: 最新週次詳細呈現，歷史週次僅列日期與時數 -->
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 2: 數理核心考點圖解 (互動教學精華) - 增強視覺與互動性 -->
+    <!-- ======================================================== -->
+    <div id="tabVisuals" class="tab-pane">
       <section class="section-card">
         <div class="section-header">
           <div class="section-title">
-            <span>🎯</span> 一、會考數理目標落點與專項弱點攻堅設定
+            <span>🖼️</span> 珈蔓會考數理衝刺 ‧ 核心重點圖解與定理快查
           </div>
-          <div class="section-desc">針對 108 課綱會考題型，設定各科目標等級與精準防守策略</div>
+          <div class="section-desc">結合 108 課綱會考高頻考點，視覺化圖解幾何與理化難點</div>
         </div>
 
         <div class="grid-2">
           
-          <!-- 數學科專項 -->
-          <div class="sub-card">
-            <div class="sub-card-title">
-              <span>📐</span> 國中數學科（含非選擇題手寫）
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">衝刺目標等級設定</label>
-              <div class="chip-group" data-target="mathGrade">
-                <button type="button" class="chip-btn active" data-val="A++ (精熟頂標滿分)">A++ (精熟頂標)</button>
-                <button type="button" class="chip-btn" data-val="A+ (精熟高標)">A+ (精熟高標)</button>
-                <button type="button" class="chip-btn" data-val="A (精熟基標)">A (精熟基標)</button>
-                <button type="button" class="chip-btn" data-val="B++ (穩固前段)">B++ (穩固前段)</button>
+          <!-- 圖解 1: 幾何圓周角與圓心角性質 -->
+          <div class="visual-concept-card">
+            <div class="visual-concept-header">
+              <div class="visual-concept-title">
+                <span>📐</span> 數學幾何：圓周角、圓心角與弦切角定理
               </div>
-              <input type="hidden" id="mathGrade" name="mathGrade" value="A++ (精熟頂標滿分)">
+              <span class="tag-status done">第 5 冊核心</span>
             </div>
-
-            <div class="form-group">
-              <label class="form-label">選擇題策略（1～25 題） <span class="sub">基礎題秒殺 / 素養題拆解</span></label>
-              <textarea id="mathChoiceFocus" class="form-control">1. 前 15 題基礎核心觀念秒殺且保證「零粗心失誤」，預留充裕時間處理後段難題。
-2. 幾何圖形（圓形性質、相似形、三心）快速作輔助線與求值盲點破譯。
-3. 代數函數與跨單元素養長題幹之關鍵資訊擷取與數學式轉譯。</textarea>
+            <div class="visual-diagram-box">
+              <svg width="220" height="150" viewBox="0 0 220 150">
+                <!-- Circle -->
+                <circle cx="110" cy="75" r="60" fill="#FFFDF8" stroke="#B45309" stroke-width="2.5" />
+                <!-- Center O -->
+                <circle cx="110" cy="75" r="3.5" fill="#78350F" />
+                <text x="114" y="73" font-size="11" font-weight="bold" fill="#78350F">O</text>
+                <!-- Central Angle Lines (A-O-B) -->
+                <line x1="60" y1="110" x2="110" y2="75" stroke="#D97706" stroke-width="2" stroke-dasharray="3,3" />
+                <line x1="160" y1="110" x2="110" y2="75" stroke="#D97706" stroke-width="2" stroke-dasharray="3,3" />
+                <!-- Inscribed Angle Lines (A-P-B) -->
+                <line x1="60" y1="110" x2="110" y2="15" stroke="#059669" stroke-width="2.5" />
+                <line x1="160" y1="110" x2="110" y2="15" stroke="#059669" stroke-width="2.5" />
+                <!-- Points A, B, P -->
+                <circle cx="60" cy="110" r="3" fill="#B45309" />
+                <text x="44" y="118" font-size="11" font-weight="bold" fill="#B45309">A</text>
+                <circle cx="160" cy="110" r="3" fill="#B45309" />
+                <text x="168" y="118" font-size="11" font-weight="bold" fill="#B45309">B</text>
+                <circle cx="110" cy="15" r="3.5" fill="#059669" />
+                <text x="105" y="12" font-size="11" font-weight="bold" fill="#059669">P</text>
+                <!-- Arc Note -->
+                <text x="75" y="142" font-size="11.5" font-weight="bold" fill="#B45309">弧 AB 度數 = 2 × ∠APB</text>
+              </svg>
             </div>
-
-            <div class="form-group">
-              <label class="form-label">非選擇題手寫算式規範（共 2 題，滿分 6 分） <span class="sub">搶分關鍵</span></label>
-              <textarea id="mathNonChoiceFocus" class="form-control">1. 依會考評分標準（0~3分制），落實「設未知數、條列式推理、計算過程、結論答數」四步驟。
-2. 避免跳步計算，幾何推理題完整寫出引理與定理名稱（如圓周角定理、母子相似性質）。</textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">失分防守與粗心檢查機制</label>
-              <input type="text" id="mathMistakeCheck" class="form-control" value="建立限時計算檢查點、題目正負號與單位換算雙重覆核。">
-            </div>
+            <ul class="concept-keypoint-list">
+              <li><strong>定理核心</strong>：同弧所對之圓周角等於圓心角之一半（$\angle APB = \frac{1}{2}\angle AOB$）。</li>
+              <li><strong>防粗心盲點</strong>：遇直徑必聯想半圓圓周角為 $90^\circ$；四邊形對角互補。</li>
+            </ul>
           </div>
 
-          <!-- 自然科專項 -->
-          <div class="sub-card">
-            <div class="sub-card-title">
-              <span>🔬</span> 國中自然科（理化 ‧ 生物 ‧ 地科）
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">衝刺目標等級設定</label>
-              <div class="chip-group" data-target="scienceGrade">
-                <button type="button" class="chip-btn active" data-val="A++ (精熟頂標滿分)">A++ (精熟頂標)</button>
-                <button type="button" class="chip-btn" data-val="A+ (精熟高標)">A+ (精熟高標)</button>
-                <button type="button" class="chip-btn" data-val="A (精熟基標)">A (精熟基標)</button>
-                <button type="button" class="chip-btn" data-val="B++ (穩固前段)">B++ (穩固前段)</button>
+          <!-- 圖解 2: 浮力與阿基米德原理受力平衡 -->
+          <div class="visual-concept-card">
+            <div class="visual-concept-header">
+              <div class="visual-concept-title">
+                <span>🔬</span> 理化力學：浮力受力平衡與阿基米德原理
               </div>
-              <input type="hidden" id="scienceGrade" name="scienceGrade" value="A++ (精熟頂標滿分)">
+              <span class="tag-status done">第 5 冊難點</span>
             </div>
+            <div class="visual-diagram-box">
+              <svg width="220" height="150" viewBox="0 0 220 150">
+                <!-- Water Tank -->
+                <rect x="30" y="30" width="160" height="105" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2" rx="4" />
+                <!-- Water Level -->
+                <path d="M 30 55 Q 70 50 110 55 T 190 55" fill="none" stroke="#60A5FA" stroke-width="2" />
+                <!-- Submerged Block -->
+                <rect x="85" y="65" width="50" height="50" fill="#FEF3C7" stroke="#B45309" stroke-width="2" rx="2" />
+                <text x="96" y="94" font-size="12" font-weight="bold" fill="#78350F">物體</text>
+                <!-- Gravity Arrow (Downward) -->
+                <line x1="110" y1="90" x2="110" y2="135" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrow-red)" />
+                <text x="116" y="130" font-size="11" font-weight="bold" fill="#DC2626">W (重力)</text>
+                <!-- Buoyancy Arrow (Upward) -->
+                <line x1="110" y1="90" x2="110" y2="45" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow-green)" />
+                <text x="116" y="48" font-size="11" font-weight="bold" fill="#059669">B (浮力)</text>
+                <!-- Defs for arrows -->
+                <defs>
+                  <marker id="arrow-red" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#DC2626" />
+                  </marker>
+                  <marker id="arrow-green" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#059669" />
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+            <ul class="concept-keypoint-list">
+              <li><strong>核心公式</strong>：$B = V_{\text{排開液體}} \times D_{\text{液體}}$（浸入體積愈大，浮力愈大）。</li>
+              <li><strong>浮沉判斷</strong>：沉體 $B < W$（浮力＝減輕重量）；浮體 $B = W$（浮力＝物重）。</li>
+            </ul>
+          </div>
 
-            <div class="form-group">
-              <label class="form-label">理化科核心計算與觀念強化 <span class="sub">（歷年最大失分區）</span></label>
-              <textarea id="physChemFocus" class="form-control">1. 力學與運動（牛頓運動定律、浮力、壓力、功與功率、動能位能轉換）。
-2. 電學核心（電路歐姆定律、電功率焦耳熱、磁效應與電磁感應安培右手判斷）。
-3. 化學計量、酸鹼中和滴定、氧化還原及反應速率平衡概念串聯。</textarea>
+          <!-- 圖解 3: 牛頓第二運動定律 F=ma 與摩擦力分析 -->
+          <div class="visual-concept-card">
+            <div class="visual-concept-header">
+              <div class="visual-concept-title">
+                <span>⚡</span> 理化運動：牛頓第二運動定律受力分析
+              </div>
+              <span class="tag-status done">第 6 冊重點</span>
             </div>
+            <div class="visual-diagram-box">
+              <svg width="220" height="150" viewBox="0 0 220 150">
+                <!-- Ground -->
+                <line x1="20" y1="120" x2="200" y2="120" stroke="#9CA3AF" stroke-width="3" />
+                <!-- Block -->
+                <rect x="75" y="70" width="70" height="50" fill="#FFFBEB" stroke="#B45309" stroke-width="2.5" rx="3" />
+                <text x="96" y="100" font-size="13" font-weight="bold" fill="#78350F">m</text>
+                <!-- Force F (Pull) -->
+                <line x1="145" y1="95" x2="195" y2="95" stroke="#D97706" stroke-width="3" marker-end="url(#arrow-gold)" />
+                <text x="165" y="88" font-size="11" font-weight="bold" fill="#D97706">外力 F</text>
+                <!-- Friction f (Opposite) -->
+                <line x1="75" y1="118" x2="35" y2="118" stroke="#DC2626" stroke-width="2.5" marker-end="url(#arrow-red)" />
+                <text x="42" y="112" font-size="10.5" font-weight="bold" fill="#DC2626">摩擦力 f</text>
+                <!-- Acceleration -->
+                <text x="82" y="55" font-size="12" font-weight="bold" fill="#059669">$F_{\text{合力}} = m \times a$</text>
+                <defs>
+                  <marker id="arrow-gold" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#D97706" />
+                  </marker>
+                </defs>
+              </svg>
+            </div>
+            <ul class="concept-keypoint-list">
+              <li><strong>解題秘訣</strong>：先抓「合力（淨力）」，再代入 $F = ma$ 求加速度。</li>
+              <li><strong>常見陷阱</strong>：等速度運動合力為零；動摩擦力大小與速度快慢無關。</li>
+            </ul>
+          </div>
 
-            <div class="form-group">
-              <label class="form-label">生物 ‧ 地科記憶與跨科圖表整合 <span class="sub">（高分勝出關鍵）</span></label>
-              <textarea id="bioEarthFocus" class="form-control">1. 地科：天文天體週日週年運動、月相潮汐判讀、台灣板塊構造與鋒面氣壓圖。
-2. 生物：細胞遺傳棋盤方格、人體循環與神經內分泌反射弧、生態塔能量流動。
-3. 實驗題型操縱變因、控制變因分析與圖表坐標軸斜率意義秒殺。</textarea>
+          <!-- 圖解 4: 會考自然跨冊圖表素養題秒殺策略 -->
+          <div class="visual-concept-card">
+            <div class="visual-concept-header">
+              <div class="visual-concept-title">
+                <span>📈</span> 會考自然：實驗變因與座標斜率秒殺心法
+              </div>
+              <span class="tag-status done">素養題必考</span>
             </div>
-
-            <div class="form-group">
-              <label class="form-label">圖表素養題答題策略</label>
-              <input type="text" id="scienceStrategy" class="form-control" value="先讀題目最後問句與圖表坐標軸標籤，再回文找關鍵數據，避免被長文情境分散注意力。">
+            <div class="visual-diagram-box">
+              <svg width="220" height="150" viewBox="0 0 220 150">
+                <!-- Axes -->
+                <line x1="35" y1="125" x2="195" y2="125" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow-black)" />
+                <line x1="35" y1="125" x2="35" y2="25" stroke="#4B5563" stroke-width="2" marker-end="url(#arrow-black)" />
+                <!-- Axis Labels -->
+                <text x="145" y="142" font-size="10.5" font-weight="bold" fill="#4B5563">操縱變因 (X)</text>
+                <text x="10" y="20" font-size="10.5" font-weight="bold" fill="#4B5563">應變變因 (Y)</text>
+                <!-- Graph Lines -->
+                <line x1="35" y1="125" x2="175" y2="40" stroke="#059669" stroke-width="2.5" />
+                <line x1="35" y1="125" x2="175" y2="80" stroke="#D97706" stroke-width="2.5" stroke-dasharray="4,3" />
+                <text x="135" y="35" font-size="10.5" font-weight="bold" fill="#059669">斜率高 (反應快)</text>
+                <text x="140" y="75" font-size="10.5" font-weight="bold" fill="#D97706">斜率低</text>
+                <defs>
+                  <marker id="arrow-black" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
+                    <polygon points="0 0, 6 3, 0 6" fill="#4B5563" />
+                  </marker>
+                </defs>
+              </svg>
             </div>
+            <ul class="concept-keypoint-list">
+              <li><strong>作答 SOP</strong>：先看坐標軸單位與意義 ➔ 抓斜率變化 ➔ 排除題幹贅字秒殺。</li>
+              <li><strong>控制變因原則</strong>：每次實驗僅能改變單一操縱變因，其餘條件必須恆定。</li>
+            </ul>
           </div>
 
         </div>
       </section>
-
-      <!-- Section 2: 三階段衝刺深度規劃（1月～5月） -->
-      <section class="section-card">
-        <div class="section-header">
-          <div class="section-title">
-            <span>📅</span> 二、三階段全方位衝刺進度規劃（1月～5月）
-          </div>
-          <div class="section-desc">從進度收尾、模擬考跨冊整合，到考前兩週全真鎖分</div>
-        </div>
-
-        <!-- Stage 1 -->
-        <div class="stage-box">
-          <div class="stage-title">
-            <span>階段一：1月 ～ 2月寒假（進度全面收尾 ＋ 1-4 冊模擬考盲點清零）</span>
-            <span class="stage-badge">黃金超車期</span>
-          </div>
-          <div class="grid-2">
-            <div>
-              <div class="form-group">
-                <label class="form-label">教學重點與進度規劃</label>
-                <textarea id="s1Focus" class="form-control">1. 結清國三上第 5 冊內容（圓形幾何、地科地質、功與能量），奠定段考與模考基石。
-2. 寒假密集超前授畢第 6 冊重點（二次函數與機率統計、力與運動、電流磁效應）。
-3. 徹底訂正並重練 1-4 冊模擬考自然與數學錯題，依單元分類彙編個人錯題本。
-4. 針對珈蔓常卡關的特定公式與幾何概念進行小單元專案補強。</textarea>
-              </div>
-            </div>
-            <div>
-              <div class="form-group">
-                <label class="form-label">上課時數安排與執行建議</label>
-                <input type="text" id="s1Hours" class="form-control" value="每週約 6 小時（平日 1 次 2~3hr + 週末 1 次 3~4hr；寒假期間可集中時段高密度授課）">
-              </div>
-              <div class="form-group">
-                <label class="form-label">配套教材與練習規劃</label>
-                <input type="text" id="s1Materials" class="form-control" value="國三學校講義、歷屆模擬考 1-4 冊歷屆試題彙編、個人錯題整理本">
-              </div>
-              <div class="form-group">
-                <label class="form-label">階段檢驗里程碑（驗收成果）</label>
-                <input type="text" id="s1Milestone" class="form-control" value="第 6 冊新課全部授畢；1-4 冊模考錯題無提示重做正確率達 90% 以上。">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Stage 2 -->
-        <div class="stage-box">
-          <div class="stage-title">
-            <span>階段二：3月 ～ 4月開學後（迎戰全中模 3 模/4 模 ＋ 歷屆會考真題整合）</span>
-            <span class="stage-badge">解題實戰期</span>
-          </div>
-          <div class="grid-2">
-            <div>
-              <div class="form-group">
-                <label class="form-label">教學重點與進度規劃</label>
-                <textarea id="s2Focus" class="form-control">1. 迎戰 3 模（範圍 1-5 冊）與 4 模（全範圍 1-6 冊），考後第一時間針對弱點逐題深度剖析。
-2. 精刷 108 課綱近 5 年會考與補考真題（含大考中心參考試卷），掌握命題新趨勢。
-3. 啟動數學非選擇題手寫專案訓練，每週固定演練 2～3 組非選，要求步驟與格式滿分。
-4. 進行計時模擬配速（數學 80 分鐘、自然 70 分鐘），訓練臨場答題節奏與抗壓性。</textarea>
-              </div>
-            </div>
-            <div>
-              <div class="form-group">
-                <label class="form-label">上課時數安排與執行建議</label>
-                <input type="text" id="s2Hours" class="form-control" value="每週約 6～7 小時（配合學校模考時程彈性調配，重點著重考卷逐題精解）">
-              </div>
-              <div class="form-group">
-                <label class="form-label">配套教材與練習規劃</label>
-                <input type="text" id="s2Materials" class="form-control" value="會考歷屆試題 3800 / 3688 / 雙向溝通題本、大考中心素養導向專題題本">
-              </div>
-              <div class="form-group">
-                <label class="form-label">階段檢驗里程碑（驗收成果）</label>
-                <input type="text" id="s2Milestone" class="form-control" value="模擬考數理雙科穩定躍升至 A 級；手寫非選題穩定奪得 5 分以上。">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Stage 3 -->
-        <div class="stage-box">
-          <div class="stage-title">
-            <span>階段三：5月考前衝刺（5/1 至會考前夕・錯題本清零 ＋ 心態鎖分決戰）</span>
-            <span class="stage-badge">鎖分決勝期</span>
-          </div>
-          <div class="grid-2">
-            <div>
-              <div class="form-group">
-                <label class="form-label">教學重點與進度規劃</label>
-                <textarea id="s3Focus" class="form-control">1. 不再做刁鑽怪題，全面二刷珈蔓專屬錯題本，務求所有曾錯過的觀念 100% 搞懂。
-2. 聚焦核心高頻考點與公式複習（理化公式、幾何重要性質、地科天體週期）。
-3. 全真劃卡模擬演練與防粗心 SOP（確認題號與答案卡對應、最後 10 分鐘檢查法則）。
-4. 考前心理建設與焦慮排解，給予孩子最強信心支持，確保會考發揮最佳實力。</textarea>
-              </div>
-            </div>
-            <div>
-              <div class="form-group">
-                <label class="form-label">上課時數安排與執行建議</label>
-                <input type="text" id="s3Hours" class="form-control" value="考前衝刺週高頻複習與最後答疑（加強考前手感維持與信心建立）">
-              </div>
-              <div class="form-group">
-                <label class="form-label">配套教材與練習規劃</label>
-                <input type="text" id="s3Materials" class="form-control" value="珈蔓個人專屬錯題筆記、考前核心公式隨身卡、各科重點速讀手冊">
-              </div>
-              <div class="form-group">
-                <label class="form-label">階段檢驗里程碑（驗收成果）</label>
-                <input type="text" id="s3Milestone" class="form-control" value="答題手感穩定自如、心理狀態沉著自信，會考數理直取 A / A++ 佳績！">
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- Section 3: 課堂落實與課後自主學習管理機制 -->
-      <section class="section-card">
-        <div class="section-header">
-          <div class="section-title">
-            <span>📝</span> 三、課堂落實與課後自主學習管理機制
-          </div>
-          <div class="section-desc">確保課堂吸收轉化為實戰解題力，建立良好學習反饋循環</div>
-        </div>
-
-        <div class="grid-3">
-          <div class="sub-card">
-            <div class="sub-card-title"><span>📖</span> 課後錯題本清零機制</div>
-            <p style="font-size: 13px; color: #4B5563; line-height: 1.6;">每次上課或模擬考後，將錯誤題目剪貼或抄錄於專屬錯題本，於下次上課前由珈蔓獨立重做一次，老師於課堂抽測盲點是否徹底排除。</p>
-          </div>
-
-          <div class="sub-card">
-            <div class="sub-card-title"><span>⏳</span> 平日自主練習與配速</div>
-            <p style="font-size: 13px; color: #4B5563; line-height: 1.6;">每週除家教時段外，規劃固定自主練習量（例如數學每日 5~8 題、理化每日 1 個小單元觀念整理），維持解題手感與思考活性。</p>
-          </div>
-
-          <div class="sub-card">
-            <div class="sub-card-title"><span>🤝</span> 親師即時透明對接</div>
-            <p style="font-size: 13px; color: #4B5563; line-height: 1.6;">老師每次課後簡要回報進度與珈蔓吸收狀況；家長全力落實時間管理與生活作息照護，給予最充足的後勤支援。</p>
-          </div>
-        </div>
-      </section>
-
     </div>
 
-    <!-- TAB 2: 每週教學進度與成果追蹤日誌 (精細名師級回報版) -->
-    <div id="tabWeekly" class="tab-pane active">
-      
-      <!-- Stats Bar -->
-      <div class="weekly-stats-bar">
-        <div class="stat-card">
-          <div class="stat-label">累積授課總時數</div>
-          <div class="stat-val" id="statTotalHours">6.0 <span class="unit">小時 (hr)</span></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">已記錄衝刺週數</div>
-          <div class="stat-val" id="statTotalWeeks">1 <span class="unit">週</span></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">已落實教學單元</div>
-          <div class="stat-val" id="statCompletedUnits">3 <span class="unit">項已完成</span></div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-label">會考倒數週數</div>
-          <div class="stat-val">約 20 <span class="unit">週決戰</span></div>
-        </div>
-      </div>
-
-      <!-- Teaching Standards Card (國中名師精細回報 6 大標準規範) -->
-      <div class="standards-card">
-        <div class="standards-title">
-          <span>🏆</span> 頂級國中會考數理「精細教學回報」標準規範（親師共識 6 大維度）
-        </div>
-        <div class="standards-grid">
-          <div class="standards-item">
-            <strong>1. 課堂時數與科目拆解</strong>
-            精確記錄各單元耗時（例如：數學新課 1.5h、理化新課 1.5h、模考檢討 3h）。
-          </div>
-          <div class="standards-item">
-            <strong>2. 章節進度與完成度狀態</strong>
-            載明課本/講義單元（如：圓心角圓周角、浮力阿基米德），標註「已完成」或「進行中」。
-          </div>
-          <div class="standards-item">
-            <strong>3. 隨堂測驗與失分歸因診斷</strong>
-            紀錄原始分數/會考換算等級，並精準歸因（觀念盲點 / 計算粗心 / 題意不熟 / 配速不足）。
-          </div>
-          <div class="standards-item">
-            <strong>4. 課堂專注度與吸收成效</strong>
-            評估珈蔓主動發問頻率、思路卡關點與課堂精神專注狀態。
-          </div>
-          <div class="standards-item">
-            <strong>5. 課後精準任務與錯題清零</strong>
-            指定週間自主練習量（頁數/題數），並約定下次課堂抽測錯題本項目。
-          </div>
-          <div class="standards-item">
-            <strong>6. 親師後勤建議與下次銜接</strong>
-            給家長的即時支持建議（鼓勵焦點、作息提醒），並預告下次課堂目標。
-          </div>
-        </div>
-      </div>
-
-      <!-- Action Row -->
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-        <div style="font-size: 14.5px; font-weight: 700; color: #78350F;">
-          <span>📚</span> 歷週教學進度、目標與成果回報紀錄
-        </div>
-        <button type="button" class="btn btn-primary" id="btnOpenNewWeekModal">
-          <span>＋</span> 建立新週次精細回報紀錄
-        </button>
-      </div>
-
-      <!-- Weekly Cards Container -->
-      <div id="weeklyContainer">
-        <!-- Rendered by JavaScript -->
-      </div>
-
-    </div>
-
-    <!-- TAB: 當月教學成果總表 -->
+    <!-- ======================================================== -->
+    <!-- TAB 3: 當月成果總表 (月報表)                            -->
+    <!-- ======================================================== -->
     <div id="tabMonthly" class="tab-pane">
       <section class="section-card">
         <div class="section-header">
@@ -1475,13 +973,13 @@
           <div class="section-desc">自動彙整本月份各週次教學成效、測驗落點與弱點清除率</div>
         </div>
 
-        <div class="grid-3" style="margin-bottom: 20px;">
+        <div class="grid-3" style="margin-bottom: 18px;">
           <div class="stat-card">
-            <div class="stat-label">本月累積授課總時數</div>
+            <div class="stat-label">12月累積授課總時數</div>
             <div class="stat-val" id="monthTotalHours">27.0 <span class="unit">hr (已達標)</span></div>
           </div>
           <div class="stat-card">
-            <div class="stat-label">本月會考模擬平均落點</div>
+            <div class="stat-label">會考模擬平均落點</div>
             <div class="stat-val" style="color:#059669;">A 級 <span class="unit">(精熟)</span></div>
           </div>
           <div class="stat-card">
@@ -1490,7 +988,7 @@
           </div>
         </div>
 
-        <div class="sub-card" style="margin-bottom: 18px;">
+        <div class="sub-card" style="margin-bottom: 16px;">
           <div class="sub-card-title"><span>📊</span> 116年當月教學進度與成果綜合評述</div>
           <div style="font-size: 13.5px; color: #374151; line-height: 1.7;" id="monthlySummaryText">
             ・<strong>進度總結</strong>：國三上第 5 冊新課（幾何圓形性質、地科地質、功與能量）已全數收尾；完成 1-4 冊模擬考全真試卷自然與數學第一階段檢討。<br>
@@ -1507,14 +1005,124 @@
       </section>
     </div>
 
-    <!-- TAB 3: 關鍵里程碑打卡檢核 -->
+    <!-- ======================================================== -->
+    <!-- TAB 4: 會考目標與全景規劃 (下一層) - 包含全景甘特時程軸 -->
+    <!-- ======================================================== -->
+    <div id="tabStrategy" class="tab-pane">
+      
+      <!-- Full Roadmap Timeline moved here to keep Home clean -->
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🗺️</span> 116 年會考衝刺全景時程進度表（2027年1月～5月）
+          </div>
+          <div style="font-size: 13px; font-weight: 700; color: #B45309;">
+            整體戰略達成率：<span id="overallPercent">30%</span>
+          </div>
+        </div>
+
+        <div class="progress-bar-container" style="width:100%; height:10px; background:#F3EFE6; border-radius:9999px; overflow:hidden; margin-bottom:18px;">
+          <div class="progress-bar-fill" id="progressBarFill" style="height:100%; background:linear-gradient(90deg, #D97706 0%, #059669 100%); width:30%; border-radius:9999px;"></div>
+        </div>
+
+        <div class="timeline-steps" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px;">
+          <div class="sub-card" style="border-left:4px solid var(--gold);">
+            <div style="font-size:11px; font-weight:700; color:#B45309;">12月～1月 ‧ 📍進行中</div>
+            <div style="font-weight:700; margin-top:3px;">第 5 冊收尾 ＋ 1-4 冊檢討</div>
+            <div style="font-size:11.5px; color:#6B7280; margin-top:3px;">圓形幾何、地科地質、1-4 冊全真模考錯題訂正</div>
+          </div>
+          <div class="sub-card">
+            <div style="font-size:11px; font-weight:700; color:#B45309;">1月寒假～2月 ‧ 超前超車</div>
+            <div style="font-weight:700; margin-top:3px;">第 6 冊新課超前結清</div>
+            <div style="font-size:11.5px; color:#6B7280; margin-top:3px;">二次函數、機率、力與運動、電流磁效應全部刷完</div>
+          </div>
+          <div class="sub-card">
+            <div style="font-size:11px; font-weight:700; color:#B45309;">3月中旬 ‧ 第 3 模檢驗</div>
+            <div style="font-weight:700; margin-top:3px;">3 模實戰 ＋ 非選手寫</div>
+            <div style="font-size:11.5px; color:#6B7280; margin-top:3px;">全中模範圍 1-5 冊，數學非選步驟 6 分滿分鍛鍊</div>
+          </div>
+          <div class="sub-card">
+            <div style="font-size:11px; font-weight:700; color:#B45309;">4月中旬 ‧ 第 4 模衝刺</div>
+            <div style="font-weight:700; margin-top:3px;">4 模全真 ＋ 歷屆整合</div>
+            <div style="font-size:11.5px; color:#6B7280; margin-top:3px;">全範圍 1-6 冊模擬考，近 5 年會考真題計時配速</div>
+          </div>
+          <div class="sub-card">
+            <div style="font-size:11px; font-weight:700; color:#059669;">5月 5/1～5/16 ‧ 🏆決戰會考</div>
+            <div style="font-weight:700; margin-top:3px;">錯題本二刷 ＋ 鎖分</div>
+            <div style="font-size:11.5px; color:#6B7280; margin-top:3px;">排查所有高頻錯題，劃卡防粗心 SOP，直取 A++</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: 數理專項目標落點 -->
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>🎯</span> 會考數理目標落點與專項攻堅方向
+          </div>
+          <div class="section-desc">針對 108 課綱會考題型，設定各科目標等級與精準防守策略</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="sub-card">
+            <div class="sub-card-title"><span>📐</span> 國中數學科（含非選擇題手寫）</div>
+            <p style="font-size:13px; color:#374151; margin-bottom:6px;"><strong>目標等級：</strong><span style="color:#B45309; font-weight:700;">A++ (精熟頂標滿分)</span></p>
+            <ul class="concept-keypoint-list">
+              <li>前 15 題基礎觀念秒殺且保證「零粗心失誤」，預留時間給非選難題。</li>
+              <li>非選題落實「設未知數、條列推理、計算過程、結論答數」四步驟拿滿 6 分。</li>
+              <li>幾何圖形快速作輔助線與求值盲點破譯。</li>
+            </ul>
+          </div>
+
+          <div class="sub-card">
+            <div class="sub-card-title"><span>🔬</span> 國中自然科（理化 ‧ 生物 ‧ 地科）</div>
+            <p style="font-size:13px; color:#374151; margin-bottom:6px;"><strong>目標等級：</strong><span style="color:#B45309; font-weight:700;">A++ (精熟頂標滿分)</span></p>
+            <ul class="concept-keypoint-list">
+              <li>理化核心：力學牛頓定律、浮力壓力、電路歐姆定律、酸鹼鹽中和反應。</li>
+              <li>生物地科：天文天體運轉、月相潮汐、板塊氣象圖表秒殺。</li>
+              <li>先讀坐標軸標籤與最後問句，再回文找數據，不被長題幹分散注意力。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: 三階段時程綱要 -->
+      <section class="section-card">
+        <div class="section-header">
+          <div class="section-title">
+            <span>📅</span> 三階段衝刺進度大綱
+          </div>
+          <div class="section-desc">掌握寒假超前、開學整合、考前鎖分之教學進程</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="sub-card">
+            <div class="sub-card-title">階段一：1～2月寒假</div>
+            <p style="font-size:12.5px; color:#4B5563; line-height:1.6;">結清第 5 冊新課，利用寒假超前刷完第 6 冊重點；徹底訂正 1-4 冊模考錯題並建立專屬錯題本。</p>
+          </div>
+          <div class="sub-card">
+            <div class="sub-card-title">階段二：3～4月開學</div>
+            <p style="font-size:12.5px; color:#4B5563; line-height:1.6;">迎戰 3 模（1-5 冊）與 4 模（全範圍）；大量演練近 5 年會考真題，訓練數學 80 分鐘與自然 70 分鐘配速。</p>
+          </div>
+          <div class="sub-card">
+            <div class="sub-card-title">階段三：5月考前衝刺</div>
+            <p style="font-size:12.5px; color:#4B5563; line-height:1.6;">專屬錯題本全面二刷清零，回歸核心公式與定義；考場心理建設與劃卡防粗心 SOP，穩定發揮實力。</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 5: 關鍵里程碑打卡檢核                                -->
+    <!-- ======================================================== -->
     <div id="tabMilestones" class="tab-pane">
       <section class="section-card">
         <div class="section-header">
           <div class="section-title">
             <span>✅</span> 會考關鍵衝刺里程碑打卡檢核表
           </div>
-          <div class="section-desc">點擊可直接勾選完成，即時連動上方整體進度條！</div>
+          <div class="section-desc">點擊可直接勾選完成，即時連動全景進度達成率！</div>
         </div>
 
         <div class="checklist-container" id="checklistContainer">
@@ -1523,49 +1131,46 @@
       </section>
     </div>
 
-    <!-- TAB 4: 數理核心能力掌握度評估 -->
+    <!-- ======================================================== -->
+    <!-- TAB 6: 數理掌握度評估                                    -->
+    <!-- ======================================================== -->
     <div id="tabMastery" class="tab-pane">
       <section class="section-card">
         <div class="section-header">
           <div class="section-title">
             <span>📊</span> 珈蔓數理 10 大核心素養與解題掌握度評分
           </div>
-          <div class="section-desc">可直接拖曳滑桿評估現階段掌握度（0～100%），即時儲存弱點攻堅依據</div>
+          <div class="section-desc">直接拖曳滑桿評估現階段掌握度（0～100%），數據即時保存</div>
         </div>
 
         <div class="grid-2">
-          
-          <!-- 數學科掌握度 -->
           <div class="sub-card">
             <div class="sub-card-title"><span>📐</span> 國中數學科 5 大維度</div>
             <div id="mathSlidersContainer"></div>
           </div>
-
-          <!-- 自然科掌握度 -->
           <div class="sub-card">
             <div class="sub-card-title"><span>🔬</span> 國中自然科 5 大維度</div>
             <div id="scienceSlidersContainer"></div>
           </div>
-
         </div>
       </section>
     </div>
 
   </div>
 
-  <!-- Modal for Creating / Editing Week Log (Fully Integrated 6 Dimensions) -->
+  <!-- Modal for Creating / Editing Week Log -->
   <div class="modal-overlay" id="weekModal">
     <div class="modal-window">
       <div class="modal-header">
-        <h3 class="modal-title" id="modalTitle">建立新週次精細教學回報紀錄</h3>
+        <h3 class="modal-title" id="modalTitle">建立新教學日誌回報</h3>
         <button type="button" class="btn-close" id="btnCloseModal">&times;</button>
       </div>
 
-      <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
         <div style="font-size: 13px; color: #92400E; font-weight: 600;">
           💡 <strong>以 Elsa 老師這週（12/21～12/26）回報作為標準範例</strong>
         </div>
-        <button type="button" class="btn btn-outline-gold" style="padding: 5px 12px; font-size: 12px;" onclick="loadTeacherSample()">
+        <button type="button" class="btn btn-outline-gold" style="padding: 4px 10px; font-size: 12px;" onclick="loadTeacherSample()">
           <span>📋</span> 一鍵載入本週範本微調
         </button>
       </div>
@@ -1575,7 +1180,7 @@
 
         <div class="grid-2">
           <div class="form-group">
-            <label class="form-label">週次區間 / 日期 <span class="sub">（例：12/28～01/03）</span></label>
+            <label class="form-label">週次區間 / 日期 <span style="font-weight:normal; color:#6B7280;">（例：12/28～01/03）</span></label>
             <input type="text" id="inpWeekRange" class="form-control" placeholder="例如：12/28～01/03" required>
           </div>
           <div class="form-group">
@@ -1585,8 +1190,8 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label">1. 授課進度細項條列 <span class="sub">（科目、單元章節、耗時、完成狀態）</span></label>
-          <textarea id="inpWeekItems" class="form-control" style="min-height: 85px;" placeholder="例如：
+          <label class="form-label">1. 授課進度細項條列 <span style="font-weight:normal; color:#6B7280;">（科目、單元、耗時、完成狀態）</span></label>
+          <textarea id="inpWeekItems" class="form-control" style="min-height: 80px;" placeholder="例如：
 1. 國三數學進度（圓形性質）：1.5 hr（已完成）
 2. 國三理化進度（功與能）：1.5 hr（已完成）
 3. 會考模考 1-4 冊自然檢討：2 hr（已完成）
@@ -1599,19 +1204,19 @@
             <input type="text" id="inpWeekGoal" class="form-control" placeholder="例如：攻克幾何圓周角定理、自然跨冊圖表判讀技巧">
           </div>
           <div class="form-group">
-            <label class="form-label">3. 隨堂測驗 / 模考診斷分數 <span class="sub">（得分與會考換算等級）</span></label>
+            <label class="form-label">3. 隨堂測驗 / 模考診斷分數 <span style="font-weight:normal; color:#6B7280;">（得分與換算等級）</span></label>
             <input type="text" id="inpWeekScore" class="form-control" placeholder="例如：全中模數學 21/25 (預估 A 級)、手寫 5/6 分">
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label">4. 失分原因歸因分析 <span class="sub">（標記：觀念盲點 / 計算粗心 / 題意理解 / 配速不足）</span></label>
-          <input type="text" id="inpWeekAttribution" class="form-control" placeholder="例如：觀念盲點：圓周角定理不熟；計算粗心：負號漏乘扣 1 題；配速：最後一題非選稍趕">
+          <label class="form-label">4. 失分原因歸因分析 <span style="font-weight:normal; color:#6B7280;">（觀念盲點 / 計算粗心 / 題意理解 / 配速）</span></label>
+          <input type="text" id="inpWeekAttribution" class="form-control" placeholder="例如：觀念盲點：圓周角定理不熟；計算粗心：負號漏乘扣 1 題">
         </div>
 
         <div class="form-group">
-          <label class="form-label">5. 珈蔓課堂表現與專注度成果評估 <span class="sub">（吸收反饋、專注態度）</span></label>
-          <textarea id="inpWeekOutcome" class="form-control" style="min-height: 75px;" placeholder="例如：課堂專注且配合度極高，沒有浪費任何1分鐘；已掌握浮力基本題，非選題手寫算式尚需持續加強步驟完整度。"></textarea>
+          <label class="form-label">5. 珈蔓課堂表現與專注度成果評估</label>
+          <textarea id="inpWeekOutcome" class="form-control" style="min-height: 70px;" placeholder="例如：課堂專注且配合度極高，沒有浪費任何1分鐘；已掌握浮力基本題，非選題手寫算式尚需持續加強步驟完整度。"></textarea>
         </div>
 
         <div class="grid-2">
@@ -1621,23 +1226,23 @@
           </div>
           <div class="form-group">
             <label class="form-label">7. 親師協作與生活後勤提醒</label>
-            <input type="text" id="inpWeekParentAdvice" class="form-control" placeholder="例如：幾何圖形直覺進步很多，請多予肯定；請提醒晚上 11:30 前就寢保持充沛精神。">
+            <input type="text" id="inpWeekParentAdvice" class="form-control" placeholder="例如：幾何圖形直覺進步很多，請多予肯定；請提醒維持正常作息！">
           </div>
         </div>
 
-        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px;">
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px;">
           <button type="button" class="btn btn-secondary" id="btnCancelModal">取消</button>
-          <button type="submit" class="btn btn-primary">儲存本週紀錄</button>
+          <button type="submit" class="btn btn-primary">儲存並同步至資料庫</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Clean Footer (No Floating Action Bar) -->
-  <footer style="text-align: center; font-size: 12.5px; color: #9CA3AF; margin-top: 36px; padding-top: 20px; border-top: 1px dashed #E5E0D4;">
+  <!-- Clean Minimal Footer -->
+  <footer style="text-align: center; font-size: 12px; color: #9CA3AF; margin-top: 36px; padding-top: 20px; border-top: 1px dashed #E5E0D4;">
     <span>珈蔓 116年國中教育會考數理衝刺 ‧ 線上即時回報系統</span>
     <span style="margin: 0 8px;">·</span>
-    <a href="javascript:void(0)" onclick="window.print()" style="color: #6B7280; text-decoration: none;">🖨️ 列印/轉存PDF</a>
+    <a href="javascript:void(0)" onclick="window.print()" style="color: #6B7280; text-decoration: none;">🖨️ 列印/存PDF</a>
     <span style="margin: 0 8px;">·</span>
     <a href="javascript:void(0)" id="btnReset" style="color: #9CA3AF; text-decoration: none;">↺ 恢復預設範本</a>
   </footer>
@@ -1646,7 +1251,7 @@
 
   <script>
     // ==========================================
-    // Real-time Countdown Calculation to May 15, 2027 (Every Second)
+    // Real-time Countdown Calculation (Every Second)
     // ==========================================
     function updateCountdown() {
       const examDate = new Date('2027-05-15T08:00:00+08:00');
@@ -1678,29 +1283,32 @@
     setInterval(updateCountdown, 1000);
 
     // ==========================================
-    // LocalStorage Data Management
+    // LocalStorage Data Management (v5)
     // ==========================================
-    const STORAGE_KEY_WEEKS = 'jiaman_sprint_weeks_v4';
-    const STORAGE_KEY_CHECKS = 'jiaman_sprint_checks_v4';
-    const STORAGE_KEY_MASTERY = 'jiaman_sprint_mastery_v4';
+    const STORAGE_KEY_WEEKS = 'jiaman_sprint_weeks_v5';
+    const STORAGE_KEY_CHECKS = 'jiaman_sprint_checks_v5';
+    const STORAGE_KEY_MASTERY = 'jiaman_sprint_mastery_v5';
 
-    // Complete Historical Weeks (11月至12月共 7 週 / 47.5 小時，純時數進度與學習成果，無任何款項字眼)
+    // Default Initial Weeks:
+    // 最新週次（12/21～12/26）為 Elsa 老師真實回報作為標竿範例；
+    // 過去歷史週次只記日期與時數，絕不寫出或捏造教學內容！
     const DEFAULT_WEEKS = [
       {
-        weekRange: '12/21～12/26（12月第4週・本週）',
+        weekRange: '12/21～12/26（12月第4週・本週回報）',
         monthKey: '2026-12',
         hours: 6.0,
+        isDetailed: true,
         goal: '國三第 5 冊新課推進 ＋ 1-4 冊會考模擬考錯題全真檢討',
         items: [
-          { name: '國三數學進度（幾何圓形性質）', hours: '1.5 hr', status: 'done', label: '已完成' },
-          { name: '國三理化進度（功與能量轉換）', hours: '1.5 hr', status: 'done', label: '已完成' },
+          { name: '國三數學進度', hours: '1.5 hr', status: 'done', label: '已完成' },
+          { name: '國三理化進度', hours: '1.5 hr', status: 'done', label: '已完成' },
           { name: '會考模考 1-4 冊自然科檢討', hours: '2.0 hr', status: 'done', label: '已完成' },
           { name: '會考模考 1-4 冊數學科檢討', hours: '1.0 hr', status: 'ongoing', label: '尚未完成' }
         ],
         rawItemsText: "1. 國三數學進度：1.5 hr（已完成）\n2. 國三理化進度：1.5 hr（已完成）\n3. 會考模考 1-4 冊自然科檢討：2 hr (已完成)\n4. 會考模考 1-4 冊數學科檢討：1 hr (尚未完成)",
         score: '模擬考自然科：換算達 A+ 級水準；數學科尚餘後段非選題待檢討',
         attribution: '觀念盲點：圓周角與弦切角轉換；計算粗心：正負號移項 1 處失誤；解題速度：自然圖表題答題節奏穩定。',
-        outcome: '時間安排緊迫，在珈蔓高度積極配合下，課堂沒有浪費任何 1 分鐘；自然科 1-4 冊盲點已順利梳理完畢，解題信心顯著增強。',
+        outcome: '時間安排緊迫，在珈蔓高度積極配合下，課堂沒有浪費任何 1 分鐘；自然科 1-4 冊盲點已順利梳理完畢。',
         tasks: '接續完成數學 1-4 冊錯題本訂正重算，準備下週一接續檢討未完成部分。',
         parentAdvice: '珈蔓在課堂上專注度非常高，請家長多給予正面肯定；近期天氣變化大，請提醒多喝溫水、維持正常作息！'
       },
@@ -1708,94 +1316,43 @@
         weekRange: '12/14～12/20（12月第3週）',
         monthKey: '2026-12',
         hours: 6.0,
-        goal: '幾何圓與直線關係推導 ＋ 功與功率計算特訓',
-        items: [
-          { name: '國三數學進度（圓心角、圓周角與切線定理）', hours: '2.0 hr', status: 'done', label: '已完成' },
-          { name: '國三理化進度（功與功率、機械能轉換）', hours: '2.0 hr', status: 'done', label: '已完成' },
-          { name: '模擬考 1-4 冊歷屆題型演練與手寫算式指導', hours: '2.0 hr', status: 'done', label: '已完成' }
-        ],
-        score: '單元測驗幾何圖形：答對率 88%；非選題手寫步驟逐步建立結構',
-        attribution: '加強幾何圖形作輔助線技巧，手寫推理邏輯顯著進步。',
-        outcome: '課堂互動良好，幾何輔助線敏銳度提升，已克服圓心角基本求值瓶頸。',
-        tasks: '完成數學講義 p.72~p.75 幾何精選練習題 8 題。',
-        parentAdvice: '珈蔓學習態度踏實，遇到難題願意深入思考，請家長多鼓勵她的思考耐力。'
+        isDetailed: false,
+        note: '歷史授課紀錄：12/14～12/20 共計 6.0 小時（依課堂排定進度輔導）'
       },
       {
         weekRange: '12/07～12/13（12月第2週）',
         monthKey: '2026-12',
         hours: 8.0,
-        goal: '高強度連堂衝刺：弦切角性質 ＋ 理化力矩與機械能',
-        items: [
-          { name: '國三數學第 5 冊（圓周角、弦切角及綜合題型）', hours: '3.0 hr', status: 'done', label: '已完成' },
-          { name: '國三理化（機械能守恆、力矩槓桿原理）', hours: '3.0 hr', status: 'done', label: '已完成' },
-          { name: '會考歷屆經典素養題拆解與閱讀理解', hours: '2.0 hr', status: 'done', label: '已完成' }
-        ],
-        score: '課堂抽測力矩與槓桿計算：90 分；弦切角性質掌握度 85%',
-        attribution: '連堂 8 小時專注度維持優異，物理力學公式轉換流暢。',
-        outcome: '高密度授課下珈蔓展現極佳抗壓性，理化受力圖繪製正確率大幅提升。',
-        tasks: '整理力矩與浮力整合型錯題 5 題於錯題本。',
-        parentAdvice: '本週課量較重，珈蔓表現優異，請家長適度安排週末放鬆、補充營養。'
+        isDetailed: false,
+        note: '歷史授課紀錄：12/07～12/13 共計 8.0 小時（依課堂排定進度輔導）'
       },
       {
         weekRange: '11/30～12/06（12月第1週）',
         monthKey: '2026-12',
         hours: 7.0,
-        goal: '段考前夕重點章節總複習 ＋ 理化實驗器材觀念加固',
-        items: [
-          { name: '國三上第 5 冊數學幾何進度與段考題型精講', hours: '3.5 hr', status: 'done', label: '已完成' },
-          { name: '國三理化核心實驗觀念與變因分析總整理', hours: '3.5 hr', status: 'done', label: '已完成' }
-        ],
-        score: '段考前全真模擬：數學 84 分，理化 86 分',
-        attribution: '基本題答題穩健，已減少非必要之計算失誤。',
-        outcome: '段考重點全面掃描完畢，核心概念扎實，答題信心充足。',
-        tasks: '複習段考歷屆考古題 1 回並確實訂正。',
-        parentAdvice: '請家長協助維持考前規律作息，以平常心應考即可！'
+        isDetailed: false,
+        note: '歷史授課紀錄：11/30～12/06 共計 7.0 小時（依課堂排定進度輔導）'
       },
       {
         weekRange: '11/23～11/29（11月第4週）',
         monthKey: '2026-11',
         hours: 7.5,
-        goal: '三角形三心性質突破 ＋ 酸鹼鹽中和反應計算',
-        items: [
-          { name: '國三數學幾何相似形性質與外心、內心、重心', hours: '3.5 hr', status: 'done', label: '已完成' },
-          { name: '國三理化酸鹼鹽中和滴定、莫耳濃度計算', hours: '2.5 hr', status: 'done', label: '已完成' },
-          { name: '國二自然生物遺傳棋盤方格跨冊複習', hours: '1.5 hr', status: 'done', label: '已完成' }
-        ],
-        score: '酸鹼滴定與莫耳濃度單元小考：85 分',
-        attribution: '三心幾何輔助線理解清晰，化學計算單位轉換正確。',
-        outcome: '三心概念順利建立，解決過去對外心內心公式混淆的困擾。',
-        tasks: '完成講義重心面積比練習題 6 題。',
-        parentAdvice: '珈蔓在幾何邏輯推理上表現亮眼，可多鼓勵其自主推導。'
+        isDetailed: false,
+        note: '歷史授課紀錄：11/23～11/29 共計 7.5 小時（依課堂排定進度輔導）'
       },
       {
         weekRange: '11/16～11/22（11月第3週）',
         monthKey: '2026-11',
         hours: 6.0,
-        goal: '相似形面積比體積比 ＋ 電解質酸鹼鹽性質',
-        items: [
-          { name: '國三數學相似形判定定理與應用題', hours: '3.0 hr', status: 'done', label: '已完成' },
-          { name: '國三理化電解質解離說、阿瑞尼斯酸鹼定義', hours: '3.0 hr', status: 'done', label: '已完成' }
-        ],
-        score: '相似形基礎檢測：90 分；化學解離反應式：82 分',
-        attribution: '離子化學式配平偶有小疏忽，已加強重複檢核習慣。',
-        outcome: '理解幾何母子相似性質，能夠主動找出相似三角形。',
-        tasks: '訂正化學反應式錯題 4 題。',
-        parentAdvice: '請提醒珈蔓書寫算式時字跡保持工整，有助於自我檢查。'
+        isDetailed: false,
+        note: '歷史授課紀錄：11/16～11/22 共計 6.0 小時（依課堂排定進度輔導）'
       },
       {
         weekRange: '11/09～11/15（11月第2週）',
         monthKey: '2026-11',
         hours: 7.0,
-        goal: '會考衝刺專用講義建立 ＋ 牛頓運動定律深耕',
-        items: [
-          { name: '國三數學會考專用衝刺教材導入與診斷測驗', hours: '3.5 hr', status: 'done', label: '已完成' },
-          { name: '國三理化牛頓第二運動定律 (F=ma) 受力分析', hours: '3.5 hr', status: 'done', label: '已完成' }
-        ],
-        score: '初次診斷測驗落點：數學 B++，自然 A',
-        attribution: '數學幾何概念需加強跨冊串聯；自然科圖表判讀能力良好。',
-        outcome: '確立 11～5 月數理衝刺教材體系，珈蔓快速進入衝刺狀態。',
-        tasks: '熟記牛頓運動定律三公式並完成課後基礎題 10 題。',
-        parentAdvice: '全新講義已就位，孩子學習動機強烈，親師共同攜手衝刺！'
+        isDetailed: false,
+        note: '歷史授課紀錄：11/09～11/15 共計 7.0 小時（依課堂排定進度輔導）'
       }
     ];
 
@@ -1845,7 +1402,6 @@
       masteryData = DEFAULT_MASTERY;
     }
 
-    // Save functions
     function saveWeeks() {
       localStorage.setItem(STORAGE_KEY_WEEKS, JSON.stringify(weeksData));
       renderWeeks();
@@ -1867,79 +1423,13 @@
       const done = checksData.filter(c => c.done).length;
       const percent = total > 0 ? Math.round((done / total) * 100) : 0;
       
-      document.getElementById('overallPercent').textContent = `${percent}%`;
-      document.getElementById('progressBarFill').style.width = `${percent}%`;
-      document.getElementById('badgeCheckCount').textContent = `${done} / ${total} 完成`;
+      const elPercent = document.getElementById('overallPercent');
+      const elBar = document.getElementById('progressBarFill');
+      if (elPercent) elPercent.textContent = `${percent}%`;
+      if (elBar) elBar.style.width = `${percent}%`;
     }
 
-    function switchTimeline(index) {
-      document.querySelectorAll('.timeline-step').forEach((s, idx) => {
-        s.classList.toggle('active', idx === index);
-      });
-      document.querySelector('[data-tab="tabStrategy"]').click();
-    }
-
-    // Render Milestones Checklist
-    function renderChecks() {
-      const container = document.getElementById('checklistContainer');
-      container.innerHTML = '';
-
-      checksData.forEach((item, idx) => {
-        const div = document.createElement('div');
-        div.className = `check-item ${item.done ? 'done' : ''}`;
-        div.innerHTML = `
-          <input type="checkbox" id="chk_${item.id}" ${item.done ? 'checked' : ''} onchange="toggleCheck(${idx})">
-          <div class="check-label">${item.text}</div>
-          <div class="check-tag">${item.stage}</div>
-        `;
-        container.appendChild(div);
-      });
-      updateRoadmapProgress();
-    }
-
-    window.toggleCheck = function(idx) {
-      checksData[idx].done = !checksData[idx].done;
-      saveChecks();
-      showToast(checksData[idx].done ? '🎯 恭喜完成一個衝刺里程碑！' : '已取消勾選');
-    };
-
-    // Render Mastery Sliders
-    function renderMastery() {
-      const mathCont = document.getElementById('mathSlidersContainer');
-      const sciCont = document.getElementById('scienceSlidersContainer');
-      mathCont.innerHTML = '';
-      sciCont.innerHTML = '';
-
-      masteryData.math.forEach((m, idx) => {
-        const row = document.createElement('div');
-        row.className = 'skill-slider-row';
-        row.innerHTML = `
-          <div class="skill-slider-label">${m.label}</div>
-          <input type="range" class="skill-slider" min="0" max="100" value="${m.val}" oninput="updateMasteryVal('math', ${idx}, this.value)">
-          <div class="skill-slider-val" id="val_math_${idx}">${m.val}%</div>
-        `;
-        mathCont.appendChild(row);
-      });
-
-      masteryData.science.forEach((s, idx) => {
-        const row = document.createElement('div');
-        row.className = 'skill-slider-row';
-        row.innerHTML = `
-          <div class="skill-slider-label">${s.label}</div>
-          <input type="range" class="skill-slider" min="0" max="100" value="${s.val}" oninput="updateMasteryVal('science', ${idx}, this.value)">
-          <div class="skill-slider-val" id="val_science_${idx}">${s.val}%</div>
-        `;
-        sciCont.appendChild(row);
-      });
-    }
-
-    window.updateMasteryVal = function(subject, idx, val) {
-      masteryData[subject][idx].val = parseInt(val, 10);
-      document.getElementById(`val_${subject}_${idx}`).textContent = `${val}%`;
-      localStorage.setItem(STORAGE_KEY_MASTERY, JSON.stringify(masteryData));
-    };
-
-    // Render Weekly Logs (Enhanced with 6 Dimensions)
+    // Render Weekly Logs (Minimal for past weeks, detailed for reported weeks)
     function renderWeeks() {
       const container = document.getElementById('weeklyContainer');
       container.innerHTML = '';
@@ -1953,6 +1443,28 @@
         const card = document.createElement('div');
         card.className = `week-card ${idx === 0 ? 'current' : ''}`;
 
+        // Minimal display for historical records where only date & hours are known
+        if (w.isDetailed === false || (!w.items || w.items.length === 0)) {
+          card.innerHTML = `
+            <div class="week-card-header">
+              <div>
+                <div class="week-card-title">
+                  <span>🗓️</span> 第 ${weeksData.length - idx} 次授課：${w.weekRange}
+                </div>
+                <div style="font-size:12.5px; color:#6B7280; margin-top:3px;">
+                  📌 歷史授課時數存檔（僅登記日期與時數，依排定進度輔導）
+                </div>
+              </div>
+              <div class="week-badge-hours" style="background:#F3F4F6; color:#4B5563; border-color:#E5E7EB;">
+                授課時數：${w.hours} hr
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+          return;
+        }
+
+        // Detailed display for newly reported weeks / Elsa's benchmark week
         let tableRows = '';
         if (Array.isArray(w.items) && w.items.length > 0) {
           w.items.forEach(it => {
@@ -1965,25 +1477,13 @@
               </tr>
             `;
           });
-        } else if (w.rawItemsText) {
-          const lines = w.rawItemsText.split('\n').filter(l => l.trim().length > 0);
-          lines.forEach(line => {
-            const isDone = line.includes('已完成');
-            if (isDone) totalUnits++;
-            tableRows += `
-              <tr>
-                <td colspan="2">${line}</td>
-                <td><span class="tag-status ${isDone ? 'done' : 'ongoing'}">${isDone ? '已完成' : '進行中'}</span></td>
-              </tr>
-            `;
-          });
         }
 
         card.innerHTML = `
           <div class="week-card-header">
             <div>
               <div class="week-card-title">
-                <span>🗓️</span> 第 ${weeksData.length - idx} 週次進度：${w.weekRange}
+                <span>🗓️</span> 第 ${weeksData.length - idx} 次授課：${w.weekRange}
               </div>
               <div style="font-size:12.5px; color:#78350F; margin-top:3px;">
                 🎯 <strong>本週目標：</strong>${w.goal || '未填寫'}
@@ -2009,32 +1509,32 @@
 
           <div class="week-details-grid">
             <div class="detail-box">
-              <div class="detail-box-title"><span>💯</span> 測驗診斷與失分歸因分析</div>
-              <div style="margin-bottom:4px;"><strong>測驗得分：</strong>${w.score || '課堂單元檢測落實'}</div>
+              <div class="detail-box-title"><span>💯</span> 測驗診斷與失分歸因</div>
+              <div style="margin-bottom:3px;"><strong>測驗得分：</strong>${w.score || '單元檢測落實'}</div>
               <div><strong>失分剖析：</strong>${w.attribution || '以建立解題信心為主'}</div>
             </div>
 
             <div class="detail-box">
               <div class="detail-box-title"><span>🧠</span> 珈蔓學習狀態與專注度</div>
-              <div>${w.outcome || '課堂配合度高，進度依序落實。'}</div>
+              <div>${w.outcome || '課堂配合積極'}</div>
             </div>
           </div>
 
           <div class="week-details-grid">
             <div class="detail-box" style="background:#FFFDF5; border-color:#FDE68A;">
-              <div class="detail-box-title" style="color:#B45309;"><span>📌</span> 課後自主練習與錯題清零</div>
+              <div class="detail-box-title" style="color:#B45309;"><span>📌</span> 課後自主練習與任務</div>
               <div>${w.tasks || '落實課堂錯題本重練'}</div>
             </div>
 
             <div class="detail-box" style="background:#F0FDF4; border-color:#BBF7D0;">
-              <div class="detail-box-title" style="color:#047857;"><span>🤝</span> 親師協作與後勤建議</div>
+              <div class="detail-box-title" style="color:#047857;"><span>🤝</span> 親師協作與後勤提醒</div>
               <div>${w.parentAdvice || '維持穩定作息，多給予正面肯定。'}</div>
             </div>
           </div>
 
           <div class="week-actions">
             <button type="button" class="btn btn-copy-sm" onclick="copySingleWeek(${idx})">
-              <span>📋</span> 複製本週 LINE 格式
+              <span>📋</span> 複製回報格式
             </button>
             <button type="button" class="btn btn-copy-sm" onclick="editWeek(${idx})">
               <span>✏️</span> 編輯
@@ -2050,16 +1550,15 @@
 
       // Update Stats
       document.getElementById('statTotalHours').innerHTML = `${totalH.toFixed(1)} <span class="unit">小時 (hr)</span>`;
-      document.getElementById('statTotalWeeks').innerHTML = `${weeksData.length} <span class="unit">週</span>`;
-      document.getElementById('statCompletedUnits').innerHTML = `${totalUnits} <span class="unit">項已完成</span>`;
-      document.getElementById('badgeWeekCount').textContent = `${weeksData.length} 週已記`;
+      document.getElementById('statTotalWeeks').innerHTML = `${weeksData.length} <span class="unit">次</span>`;
+      document.getElementById('badgeWeekCount').textContent = `${weeksData.length} 次已記`;
     }
 
     // Modal Control
     const modal = document.getElementById('weekModal');
     document.getElementById('btnOpenNewWeekModal').addEventListener('click', () => {
       document.getElementById('editIndex').value = '-1';
-      document.getElementById('modalTitle').textContent = '建立新週次精細教學回報紀錄';
+      document.getElementById('modalTitle').textContent = '建立新教學日誌回報';
       document.getElementById('weekForm').reset();
       modal.classList.add('show');
     });
@@ -2096,6 +1595,7 @@
       const entry = {
         weekRange: range,
         hours: hours,
+        isDetailed: true,
         goal: goal,
         items: itemsList,
         rawItemsText: rawItems,
@@ -2134,19 +1634,19 @@
       document.getElementById('inpWeekRange').value = '12/21～12/26（本週範例）';
       document.getElementById('inpWeekHours').value = 6.0;
       document.getElementById('inpWeekGoal').value = '國三第 5 冊新課推進 ＋ 1-4 冊會考模擬考錯題全真檢討';
-      document.getElementById('inpWeekItems').value = "1. 國三數學進度（幾何圓形性質）：1.5 hr（已完成）\n2. 國三理化進度（功與能量轉換）：1.5 hr（已完成）\n3. 會考模考 1-4 冊自然科檢討：2 hr (已完成)\n4. 會考模考 1-4 冊數學科檢討：1 hr (尚未完成)";
+      document.getElementById('inpWeekItems').value = "1. 國三數學進度：1.5 hr（已完成）\n2. 國三理化進度：1.5 hr（已完成）\n3. 會考模考 1-4 冊自然科檢討：2 hr (已完成)\n4. 會考模考 1-4 冊數學科檢討：1 hr (尚未完成)";
       document.getElementById('inpWeekScore').value = '會考模考自然科：換算達 A+ 級水準；數學科尚餘後段非選題待檢討';
       document.getElementById('inpWeekAttribution').value = '觀念盲點：圓周角與弦切角轉換；計算粗心：正負號移項 1 處失誤；解題速度：自然圖表題答題節奏穩定。';
-      document.getElementById('inpWeekOutcome').value = '時間安排緊迫，在珈蔓高度積極配合下，課堂沒有浪費任何 1 分鐘；自然科 1-4 冊盲點已順利梳理完畢，解題信心顯著增強。';
+      document.getElementById('inpWeekOutcome').value = '時間安排緊迫，在珈蔓高度積極配合下，課堂沒有浪費任何 1 分鐘；自然科 1-4 冊盲點已順利梳理完畢。';
       document.getElementById('inpWeekTask').value = '接續完成數學 1-4 冊錯題本訂正重算，準備下週一接續檢討未完成部分。';
-      document.getElementById('inpWeekParentAdvice').value = '珈蔓在課堂上專注度非常高，請家長多給予正面肯定；近期天氣變化大，請提醒多喝溫水、維持正常作息！';
+      document.getElementById('inpWeekParentAdvice').value = '珈蔓在課堂上專注度非常高，請家長多給予正面肯定；維持正常作息！';
       showToast('📋 已載入老師本週回報範本，可直接微調！');
     };
 
     window.editWeek = function(idx) {
       const w = weeksData[idx];
       document.getElementById('editIndex').value = idx;
-      document.getElementById('modalTitle').textContent = `編輯週次紀錄：${w.weekRange}`;
+      document.getElementById('modalTitle').textContent = `編輯日誌：${w.weekRange}`;
       document.getElementById('inpWeekRange').value = w.weekRange;
       document.getElementById('inpWeekHours').value = w.hours;
       document.getElementById('inpWeekGoal').value = w.goal || '';
@@ -2160,10 +1660,10 @@
     };
 
     window.deleteWeek = function(idx) {
-      if (confirm('確定要刪除此週紀錄嗎？')) {
+      if (confirm('確定要刪除此條紀錄嗎？')) {
         weeksData.splice(idx, 1);
         saveWeeks();
-        showToast('🗑️ 已刪除週次紀錄');
+        showToast('🗑️ 已刪除日誌紀錄');
       }
     };
 
@@ -2171,18 +1671,19 @@
       const w = weeksData[idx];
       const itemsFormatted = (w.items && w.items.length > 0)
         ? w.items.map((it, i) => `${i+1}. ${it.name}：${it.hours} (${it.label})`).join('\n')
-        : w.rawItemsText;
+        : (w.rawItemsText || w.note || '依排定進度輔導');
 
-      const txt = `🍀 珈蔓⭐️國三課程精細回報\n` +
-        `【本週授課】${w.weekRange} 共計 ${w.hours} 小時\n\n` +
+      const txt = `🍀 珈蔓⭐️國三課程回報\n` +
+        `【授課紀錄】${w.weekRange} 共計 ${w.hours} 小時\n\n` +
         `📚 一、授課進度與細項：\n${itemsFormatted}\n\n` +
-        (w.score ? `💯 二、測驗診斷與失分歸因：\n・測驗表現：${w.score}\n・失分剖析：${w.attribution || '無'}\n\n` : '') +
-        `🧠 三、學習狀態與成果評估：\n${w.outcome || '課堂配合積極'}\n\n` +
+        (w.score ? `💯 二、測驗表現：${w.score}\n` : '') +
+        (w.attribution ? `・失分剖析：${w.attribution}\n\n` : '\n') +
+        `🧠 三、學習狀態與成果評估：\n${w.outcome || '依排定進度落實'}\n\n` +
         (w.tasks ? `📌 四、課後指定任務：\n${w.tasks}\n\n` : '') +
         (w.parentAdvice ? `🤝 五、親師後勤建議：\n${w.parentAdvice}` : '');
 
       navigator.clipboard.writeText(txt.trim()).then(() => {
-        showToast(`📋 已複製 ${w.weekRange} 精細回報格式！可直接貼在 LINE 傳送`);
+        showToast(`📋 已複製 ${w.weekRange} 回報格式！可直接貼在 LINE 傳送`);
       });
     };
 
@@ -2198,20 +1699,77 @@
       });
     });
 
-    // Chip toggle for Grades in Tab 1
-    document.querySelectorAll('.chip-group').forEach(group => {
-      const targetId = group.getAttribute('data-target');
-      const hiddenInput = document.getElementById(targetId);
-      group.querySelectorAll('.chip-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          group.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          hiddenInput.value = btn.getAttribute('data-val');
-        });
-      });
-    });
+    // Render Milestones Checklist
+    function renderChecks() {
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = '';
 
-    // Toast function
+      checksData.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = `sub-card`;
+        div.style.marginBottom = '10px';
+        div.style.display = 'flex';
+        div.style.alignItems = 'center';
+        div.style.gap = '10px';
+        div.style.cursor = 'pointer';
+        div.innerHTML = `
+          <input type="checkbox" id="chk_${item.id}" ${item.done ? 'checked' : ''} onchange="toggleCheck(${idx})" style="width:16px; height:16px; accent-color:var(--success);">
+          <div style="flex:1; font-size:13.5px; font-weight:600; color:${item.done ? '#6B7280' : '#1F2937'}; ${item.done ? 'text-decoration:line-through;' : ''}">${item.text}</div>
+          <div style="font-size:11px; padding:2px 8px; border-radius:4px; background:#FEF3C7; color:#92400E; font-weight:600;">${item.stage}</div>
+        `;
+        container.appendChild(div);
+      });
+      updateRoadmapProgress();
+    }
+
+    window.toggleCheck = function(idx) {
+      checksData[idx].done = !checksData[idx].done;
+      saveChecks();
+      showToast(checksData[idx].done ? '🎯 恭喜完成一個衝刺里程碑！' : '已取消勾選');
+    };
+
+    // Render Mastery Sliders
+    function renderMastery() {
+      const mathCont = document.getElementById('mathSlidersContainer');
+      const sciCont = document.getElementById('scienceSlidersContainer');
+      mathCont.innerHTML = '';
+      sciCont.innerHTML = '';
+
+      masteryData.math.forEach((m, idx) => {
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.alignItems = 'center';
+        row.style.gap = '10px';
+        row.style.marginBottom = '10px';
+        row.innerHTML = `
+          <div style="font-size:13px; font-weight:600; width:150px; color:#374151;">${m.label}</div>
+          <input type="range" min="0" max="100" value="${m.val}" oninput="updateMasteryVal('math', ${idx}, this.value)" style="flex:1; accent-color:var(--gold); cursor:pointer;">
+          <div style="font-size:13px; font-weight:700; color:#B45309; width:45px; text-align:right;" id="val_math_${idx}">${m.val}%</div>
+        `;
+        mathCont.appendChild(row);
+      });
+
+      masteryData.science.forEach((s, idx) => {
+        const row = document.createElement('div');
+        row.style.display = 'flex';
+        row.style.alignItems = 'center';
+        row.style.gap = '10px';
+        row.style.marginBottom = '10px';
+        row.innerHTML = `
+          <div style="font-size:13px; font-weight:600; width:150px; color:#374151;">${s.label}</div>
+          <input type="range" min="0" max="100" value="${s.val}" oninput="updateMasteryVal('science', ${idx}, this.value)" style="flex:1; accent-color:var(--gold); cursor:pointer;">
+          <div style="font-size:13px; font-weight:700; color:#B45309; width:45px; text-align:right;" id="val_science_${idx}">${s.val}%</div>
+        `;
+        sciCont.appendChild(row);
+      });
+    }
+
+    window.updateMasteryVal = function(subject, idx, val) {
+      masteryData[subject][idx].val = parseInt(val, 10);
+      document.getElementById(`val_${subject}_${idx}`).textContent = `${val}%`;
+      localStorage.setItem(STORAGE_KEY_MASTERY, JSON.stringify(masteryData));
+    };
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -2219,57 +1777,9 @@
       setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    // Generate Full Strategy Text for LINE (Optional / Guarded)
-    const btnGen = document.getElementById('btnGenerate');
-    if (btnGen) {
-      btnGen.addEventListener('click', () => {
-        const mathG = document.getElementById('mathGrade').value;
-        const mathC = document.getElementById('mathChoiceFocus').value;
-        const mathNC = document.getElementById('mathNonChoiceFocus').value;
-
-        const sciG = document.getElementById('scienceGrade').value;
-        const physChem = document.getElementById('physChemFocus').value;
-        const bioEarth = document.getElementById('bioEarthFocus').value;
-
-        const s1F = document.getElementById('s1Focus').value;
-        const s1H = document.getElementById('s1Hours').value;
-        const s2F = document.getElementById('s2Focus').value;
-        const s2H = document.getElementById('s2Hours').value;
-        const s3F = document.getElementById('s3Focus').value;
-        const s3H = document.getElementById('s3Hours').value;
-
-        const text = `【珈蔓 1～5月會考數理衝刺目標與深度階段規劃表】\n\n` +
-          `🎯 一、會考數理目標與專項攻堅：\n` +
-          `【國中數學】目標：${mathG}\n` +
-          `・選擇題策略：${mathC.replace(/\n/g, ' ')}\n` +
-          `・非選擇題手寫：${mathNC.replace(/\n/g, ' ')}\n\n` +
-          `【國中自然】目標：${sciG}\n` +
-          `・理化核心攻堅：${physChem.replace(/\n/g, ' ')}\n` +
-          `・生物地科圖表：${bioEarth.replace(/\n/g, ' ')}\n\n` +
-          `📅 二、三階段衝刺時程規劃：\n` +
-          `1.【1～2月寒假・進度收尾與 1-4 冊盲點清零】\n` +
-          `  ・重點：${s1F.replace(/\n/g, ' ')}\n` +
-          `  ・時數：${s1H}\n\n` +
-          `2.【3～4月開學・全真模考與跨冊真題整合】\n` +
-          `  ・重點：${s2F.replace(/\n/g, ' ')}\n` +
-          `  ・時數：${s2H}\n\n` +
-          `3.【5月考前衝刺・錯題本清零與心態鎖分】\n` +
-          `  ・重點：${s3F.replace(/\n/g, ' ')}\n` +
-          `  ・時數：${s3H}\n\n` +
-          `📝 三、落實機制：\n` +
-          `・落實錯題本重做清零機制，強化非選題手寫步驟完整度，家長全力配合生活作息與後勤支持！`;
-
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('📋 已複製整份規劃文字！可直接貼在 LINE 傳送');
-        }).catch(() => {
-          showToast('文字已生成，請手動複製！');
-        });
-      });
-    }
-
     // Reset button
     document.getElementById('btnReset').addEventListener('click', () => {
-      if(confirm('確定要恢復預設建議範本嗎？（將重置所有自訂進度與打卡）')) {
+      if(confirm('確定要恢復預設建議範本嗎？（將重置所有自訂進度）')) {
         localStorage.removeItem(STORAGE_KEY_WEEKS);
         localStorage.removeItem(STORAGE_KEY_CHECKS);
         localStorage.removeItem(STORAGE_KEY_MASTERY);
@@ -2287,6 +1797,7 @@
     renderWeeks();
     renderChecks();
     renderMastery();
+    updateRoadmapProgress();
   </script>
 </body>
 </html>
