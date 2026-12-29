@@ -31,7 +31,7 @@ window.switchConsoleTab = function(tabName) {
 };
 
 window.switchLang = function(lang, e) {
-    if (e && e.preventDefault) e.preventDefault();
+    if (e && e.preventDefault) e.preventDefault;
     try {
         localStorage.setItem('hl_lang', lang);
     } catch(err) {
@@ -51,14 +51,14 @@ window.switchLang = function(lang, e) {
 };
 
 // 2. DOM Ready Orchestration
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded',  => {
 
     // --- Sticky Navigation with RequestAnimationFrame ---
     const navbar = document.getElementById('navbar');
     let ticking = false;
-    window.addEventListener('scroll', () => {
+    window.addEventListener('scroll',  => {
         if (!ticking) {
-            window.requestAnimationFrame(() => {
+            window.requestAnimationFrame( => {
                 if (window.scrollY > 40) {
                     navbar.classList.add('scrolled');
                 } else {
@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
     const navLinks = document.getElementById('nav-links');
 
-    const closeMobileMenu = () => {
+    const closeMobileMenu =  => {
         if (navLinks && navLinks.classList.contains('active')) {
             navLinks.classList.remove('active');
             document.body.style.overflow = '';
@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    const openMobileMenu = () => {
+    const openMobileMenu =  => {
         if (navLinks) {
             navLinks.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -98,11 +98,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mobileMenuToggle) {
         mobileMenuToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
+            e.stopPropagation;
             if (navLinks.classList.contains('active')) {
-                closeMobileMenu();
+                closeMobileMenu;
             } else {
-                openMobileMenu();
+                openMobileMenu;
             }
         });
     }
@@ -115,12 +115,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const targetEl = document.querySelector(href);
             if (targetEl) {
-                e.preventDefault();
-                closeMobileMenu();
+                e.preventDefault;
+                closeMobileMenu;
 
                 // Compute exact offset factoring header
                 const headerOffset = 76;
-                const elementPosition = targetEl.getBoundingClientRect().top;
+                const elementPosition = targetEl.getBoundingClientRect.top;
                 const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
                 window.scrollTo({
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tabBtns.forEach(btn => {
         btn.addEventListener('click', (e) => {
-            e.preventDefault();
+            e.preventDefault;
             const caseId = btn.getAttribute('data-case');
 
             tabBtns.forEach(b => b.classList.remove('active'));
@@ -161,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Chapter 6: Playbook Console Tabs Direct Listeners ---
     document.querySelectorAll('.console-tab-btn').forEach(btn => {
         btn.addEventListener('click', function(e) {
-            e.preventDefault();
+            e.preventDefault;
             const tabName = this.getAttribute('data-tab');
             if (tabName) {
                 window.switchConsoleTab(tabName);
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const contactForms = document.querySelectorAll('form');
     contactForms.forEach(form => {
         form.addEventListener('submit', function(e) {
-            e.preventDefault();
+            e.preventDefault;
 
             // Locate submit button
             const submitBtn = form.querySelector('button[type="submit"]');
@@ -198,10 +198,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // Simulate ultra-fast secure transmission
-            setTimeout(() => {
+            setTimeout( => {
                 // Remove existing toast if any
                 const existingToast = form.querySelector('.form-toast-banner');
-                if (existingToast) existingToast.remove();
+                if (existingToast) existingToast.remove;
 
                 // Create executive toast banner
                 const toast = document.createElement('div');
@@ -229,7 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 // Reset form inputs
-                form.reset();
+                form.reset;
 
                 // Auto-scroll toast into full view
                 try {
@@ -244,7 +244,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const glassCards = document.querySelectorAll('.glass-card, .hero-card');
         glassCards.forEach(card => {
             card.addEventListener('mousemove', e => {
-                const rect = card.getBoundingClientRect();
+                const rect = card.getBoundingClientRect;
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
                 card.style.setProperty('--mouse-x', `${x}px`);
@@ -282,16 +282,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const bar = document.createElement('div');
             bar.classList.add('spark-bar');
             if (colorClass) bar.classList.add(colorClass);
-            const initialHeight = Math.floor(Math.random() * 70) + 15;
+            const initialHeight = Math.floor(Math.random * 70) + 15;
             bar.style.height = `${initialHeight}%`;
             container.appendChild(bar);
         }
         
-        setInterval(() => {
+        setInterval( => {
             const bars = container.querySelectorAll('.spark-bar');
             bars.forEach(bar => {
                 const currentHeight = parseFloat(bar.style.height);
-                const delta = (Math.random() * 20 - 10);
+                const delta = (Math.random * 20 - 10);
                 let newHeight = Math.max(10, Math.min(95, currentHeight + delta));
                 bar.style.height = `${newHeight}%`;
             });
@@ -315,9 +315,9 @@ document.addEventListener('DOMContentLoaded', () => {
             "AI-TRiSM: Prompt Injection attempt blocked on Agentic AI API."
         ];
         
-        setInterval(() => {
-            const logMsg = sampleLogs[Math.floor(Math.random() * sampleLogs.length)];
-            const timeStr = new Date().toTimeString().split(' ')[0];
+        setInterval( => {
+            const logMsg = sampleLogs[Math.floor(Math.random * sampleLogs.length)];
+            const timeStr = new Date.toTimeString.split(' ')[0];
             
             const logLine = document.createElement('div');
             logLine.classList.add('dash-log-line');
