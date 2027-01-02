@@ -1073,7 +1073,7 @@
         </div>
 
         <div style="display: flex; justify-content: flex-end; gap: 10px;">
-          <button type="button" class="btn btn-secondary" onclick="window.print">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">
             <span>🖨️</span> 列印 / 轉存月報表 PDF
           </button>
         </div>
@@ -1245,7 +1245,7 @@
         <div style="font-size: 13px; color: #92400E; font-weight: 600;">
           💡 <strong>以 Elsa 老師這週（12/21～12/26）回報作為標準範例</strong>
         </div>
-        <button type="button" class="btn btn-outline-gold" style="padding: 4px 10px; font-size: 12px;" onclick="loadTeacherSample">
+        <button type="button" class="btn btn-outline-gold" style="padding: 4px 10px; font-size: 12px;" onclick="loadTeacherSample()">
           <span>📋</span> 一鍵載入本週範本微調
         </button>
       </div>
@@ -1317,7 +1317,7 @@
   <footer style="text-align: center; font-size: 12px; color: #9CA3AF; margin-top: 36px; padding-top: 20px; border-top: 1px dashed #E5E0D4;">
     <span>珈蔓 116年國中教育會考數理衝刺 ‧ 線上即時回報系統</span>
     <span style="margin: 0 8px;">·</span>
-    <a href="javascript:void(0)" onclick="window.print" style="color: #6B7280; text-decoration: none;">🖨️ 列印/存PDF</a>
+    <a href="javascript:void(0)" onclick="window.print()" style="color: #6B7280; text-decoration: none;">🖨️ 列印/存PDF</a>
     <span style="margin: 0 8px;">·</span>
     <a href="javascript:void(0)" id="btnReset" style="color: #9CA3AF; text-decoration: none;">↺ 恢復預設範本</a>
   </footer>
@@ -1340,9 +1340,9 @@
     // ==========================================
     // Real-time Countdown Calculation (Every Second)
     // ==========================================
-    function updateCountdown {
+    function updateCountdown() {
       const examDate = new Date('2027-05-15T08:00:00+08:00');
-      const now = new Date;
+      const now = new Date();
       const diff = examDate - now;
 
       if (diff <= 0) {
@@ -1366,7 +1366,7 @@
       if (elMins) elMins.textContent = String(minutes).padStart(2, '0');
       if (elSecs) elSecs.textContent = String(seconds).padStart(2, '0');
     }
-    updateCountdown;
+    updateCountdown();
     setInterval(updateCountdown, 1000);
 
     // ==========================================
@@ -1489,23 +1489,23 @@
       masteryData = DEFAULT_MASTERY;
     }
 
-    function saveWeeks {
+    function saveWeeks() {
       localStorage.setItem(STORAGE_KEY_WEEKS, JSON.stringify(weeksData));
-      renderWeeks;
+      renderWeeks();
     }
 
-    function saveChecks {
+    function saveChecks() {
       localStorage.setItem(STORAGE_KEY_CHECKS, JSON.stringify(checksData));
-      renderChecks;
-      updateRoadmapProgress;
+      renderChecks();
+      updateRoadmapProgress();
     }
 
-    function saveMastery {
+    function saveMastery() {
       localStorage.setItem(STORAGE_KEY_MASTERY, JSON.stringify(masteryData));
-      renderMastery;
+      renderMastery();
     }
 
-    function updateRoadmapProgress {
+    function updateRoadmapProgress() {
       const total = checksData.length;
       const done = checksData.filter(c => c.done).length;
       const percent = total > 0 ? Math.round((done / total) * 100) : 0;
@@ -1517,7 +1517,7 @@
     }
 
     // Render Weekly Logs (Minimal for past weeks, detailed for reported weeks)
-    function renderWeeks {
+    function renderWeeks() {
       const container = document.getElementById('weeklyContainer');
       container.innerHTML = '';
 
@@ -1643,36 +1643,36 @@
 
     // Modal Control
     const modal = document.getElementById('weekModal');
-    document.getElementById('btnOpenNewWeekModal').addEventListener('click',  => {
+    document.getElementById('btnOpenNewWeekModal').addEventListener('click', () => {
       document.getElementById('editIndex').value = '-1';
       document.getElementById('modalTitle').textContent = '建立新教學日誌回報';
-      document.getElementById('weekForm').reset;
+      document.getElementById('weekForm').reset();
       modal.classList.add('show');
     });
 
-    document.getElementById('btnCloseModal').addEventListener('click',  => modal.classList.remove('show'));
-    document.getElementById('btnCancelModal').addEventListener('click',  => modal.classList.remove('show'));
+    document.getElementById('btnCloseModal').addEventListener('click', () => modal.classList.remove('show'));
+    document.getElementById('btnCancelModal').addEventListener('click', () => modal.classList.remove('show'));
 
     // Submit Week Form
     document.getElementById('weekForm').addEventListener('submit', (e) => {
-      e.preventDefault;
+      e.preventDefault();
       const editIdx = parseInt(document.getElementById('editIndex').value, 10);
-      const range = document.getElementById('inpWeekRange').value.trim;
+      const range = document.getElementById('inpWeekRange').value.trim();
       const hours = parseFloat(document.getElementById('inpWeekHours').value || 0);
-      const goal = document.getElementById('inpWeekGoal').value.trim;
-      const rawItems = document.getElementById('inpWeekItems').value.trim;
-      const score = document.getElementById('inpWeekScore').value.trim;
-      const attribution = document.getElementById('inpWeekAttribution').value.trim;
-      const outcome = document.getElementById('inpWeekOutcome').value.trim;
-      const tasks = document.getElementById('inpWeekTask').value.trim;
-      const parentAdvice = document.getElementById('inpWeekParentAdvice').value.trim;
+      const goal = document.getElementById('inpWeekGoal').value.trim();
+      const rawItems = document.getElementById('inpWeekItems').value.trim();
+      const score = document.getElementById('inpWeekScore').value.trim();
+      const attribution = document.getElementById('inpWeekAttribution').value.trim();
+      const outcome = document.getElementById('inpWeekOutcome').value.trim();
+      const tasks = document.getElementById('inpWeekTask').value.trim();
+      const parentAdvice = document.getElementById('inpWeekParentAdvice').value.trim();
 
       const itemsList = [];
-      const lines = rawItems.split('\n').filter(l => l.trim.length > 0);
+      const lines = rawItems.split('\n').filter(l => l.trim().length > 0);
       lines.forEach(l => {
         const isDone = l.includes('已完成') || l.includes('完成');
         itemsList.push({
-          name: l.replace(/(已完成|尚未完成|進行中|\(|\)|（|）)/g, '').trim,
+          name: l.replace(/(已完成|尚未完成|進行中|\(|\)|（|）)/g, '').trim(),
           hours: l.includes('hr') ? (l.match(/(\d+(\.\d+)?)\s*hr/)?.[0] || '-') : '-',
           status: isDone ? 'done' : 'ongoing',
           label: isDone ? '已完成' : '進行中'
@@ -1713,11 +1713,11 @@
       } catch(e) {}
 
       modal.classList.remove('show');
-      saveWeeks;
+      saveWeeks();
       showToast('✅ 回報成功！已自動存檔並即時推播 訊息軟體 通知給家長');
     });
 
-    window.loadTeacherSample = function {
+    window.loadTeacherSample = function() {
       document.getElementById('inpWeekRange').value = '12/21～12/26（本週範例）';
       document.getElementById('inpWeekHours').value = 6.0;
       document.getElementById('inpWeekGoal').value = '國三第 5 冊新課推進 ＋ 1-4 冊會考模擬考錯題全真檢討';
@@ -1749,7 +1749,7 @@
     window.deleteWeek = function(idx) {
       if (confirm('確定要刪除此條紀錄嗎？')) {
         weeksData.splice(idx, 1);
-        saveWeeks;
+        saveWeeks();
         showToast('🗑️ 已刪除日誌紀錄');
       }
     };
@@ -1769,14 +1769,14 @@
         (w.tasks ? `📌 四、課後指定任務：\n${w.tasks}\n\n` : '') +
         (w.parentAdvice ? `🤝 五、親師後勤建議：\n${w.parentAdvice}` : '');
 
-      navigator.clipboard.writeText(txt.trim).then( => {
+      navigator.clipboard.writeText(txt.trim()).then(() => {
         showToast(`📋 已複製 ${w.weekRange} 回報格式！可直接貼在 訊息軟體 傳送`);
       });
     };
 
     // Tab Navigation
     document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click',  => {
+      btn.addEventListener('click', () => {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
 
@@ -1787,7 +1787,7 @@
     });
 
     // Render Milestones Checklist
-    function renderChecks {
+    function renderChecks() {
       const container = document.getElementById('checklistContainer');
       container.innerHTML = '';
 
@@ -1806,17 +1806,17 @@
         `;
         container.appendChild(div);
       });
-      updateRoadmapProgress;
+      updateRoadmapProgress();
     }
 
     window.toggleCheck = function(idx) {
       checksData[idx].done = !checksData[idx].done;
-      saveChecks;
+      saveChecks();
       showToast(checksData[idx].done ? '🎯 恭喜完成一個衝刺里程碑！' : '已取消勾選');
     };
 
     // Render Mastery Sliders
-    function renderMastery {
+    function renderMastery() {
       const mathCont = document.getElementById('mathSlidersContainer');
       const sciCont = document.getElementById('scienceSlidersContainer');
       mathCont.innerHTML = '';
@@ -1861,11 +1861,11 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout( => t.classList.remove('show'), 2500);
+      setTimeout(() => t.classList.remove('show'), 2500);
     }
 
     // Reset button
-    document.getElementById('btnReset').addEventListener('click',  => {
+    document.getElementById('btnReset').addEventListener('click', () => {
       if(confirm('確定要恢復預設建議範本嗎？（將重置所有自訂進度）')) {
         localStorage.removeItem(STORAGE_KEY_WEEKS);
         localStorage.removeItem(STORAGE_KEY_CHECKS);
@@ -1873,25 +1873,25 @@
         weeksData = DEFAULT_WEEKS;
         checksData = DEFAULT_CHECKS;
         masteryData = DEFAULT_MASTERY;
-        renderWeeks;
-        renderChecks;
-        renderMastery;
-        location.reload;
+        renderWeeks();
+        renderChecks();
+        renderMastery();
+        location.reload();
       }
     });
 
     // Initial Render
-    renderWeeks;
-    renderChecks;
-    renderMastery;
-    updateRoadmapProgress;
+    renderWeeks();
+    renderChecks();
+    renderMastery();
+    updateRoadmapProgress();
 
     // Mobile Bottom Dock Event Listeners
-    document.getElementById('btnDockNewWeek').addEventListener('click',  => {
-      document.getElementById('btnOpenNewWeekModal').click;
+    document.getElementById('btnDockNewWeek').addEventListener('click', () => {
+      document.getElementById('btnOpenNewWeekModal').click();
     });
 
-    document.getElementById('btnDockCopyLatest').addEventListener('click',  => {
+    document.getElementById('btnDockCopyLatest').addEventListener('click', () => {
       if (weeksData.length > 0) {
         copySingleWeek(0);
       } else {
